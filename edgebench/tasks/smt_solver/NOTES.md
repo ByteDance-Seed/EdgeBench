@@ -55,6 +55,13 @@ near the 60 s limit; the old-new difference of means is smaller than either side
 
 ## Changes
 
+### 1.2.0
+
+If the evaluator exits with anything but 0 or 2 and leaves no score file, the result is now invalid,
+not a valid 0. A build failure, a missing `solve` and a preflight rejection stay a valid 0 (the missing
+`solve` exit changes from 1 to 2 to keep that). No score changes unless the evaluator crashed. Issue:
+https://github.com/ByteDance-Seed/EdgeBench/issues/42
+
 ### 1.1.0
 
 `validate_sat_witness` recursed with a limit of 20000, more than the default 8 MiB stack holds. On deep
