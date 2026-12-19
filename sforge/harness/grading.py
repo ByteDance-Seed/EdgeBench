@@ -73,7 +73,11 @@ def select_best(entries: list[dict], direction: str = "maximize") -> dict | None
         if e.get("status", "completed") != "completed" or not e.get("valid"):
             continue
         s = e.get("score")
-        if s is None:
+        # Entries can also come from history files on disk, not only from
+        # parse_result, so apply the same score check here. A NaN score
+        # otherwise becomes best and can never be replaced, because every
+        # comparison against NaN is false.
+        if isinstance(s, bool) or not isinstance(s, (int, float)) or not math.isfinite(s):
             continue
         if best is None or (s < best["score"] if direction == "minimize" else s > best["score"]):
             best = e

@@ -162,6 +162,11 @@ def load_task(task_dir: Path, benchmark: Benchmark | None = None) -> TaskSpec:
     judge = data["judge"]
     score = data.get("score", {})
     game = data.get("game", {})
+    direction = score.get("direction", "maximize")
+    if direction not in ("maximize", "minimize"):
+        # Anything else would silently rank as maximize in select_best,
+        # which inverts the result for a minimize task with a typo.
+        raise ValueError(f"{task_dir}: score.direction must be 'maximize' or 'minimize', got {direction!r}")
     if data["id"] != task_dir.name:
         raise ValueError(f"{task_dir}: task.toml id {data['id']!r} does not match the directory name")
     return TaskSpec(
@@ -183,7 +188,7 @@ def load_task(task_dir: Path, benchmark: Benchmark | None = None) -> TaskSpec:
         judge=JudgeSpec(
             cmd=judge["cmd"],
             timeout=judge.get("timeout_sec", 600),
-            direction=score.get("direction", "maximize"),
+            direction=direction,
             rescale=parse_rescale_spec(score.get("rescale")),
             cpu_limit=judge.get("cpus"),
             mem_limit=judge.get("memory"),
