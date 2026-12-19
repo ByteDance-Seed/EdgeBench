@@ -76,8 +76,9 @@ Not fixed. Fixing any of them changes scores and bumps `version`.
 1. **Games are not reproducible, so the score is noisy.** The same map and seed do not replay the
    same game, and the two repeats of a pair often disagree. A ~70-point AI has a run-to-run
    standard deviation of about 4–6 points (spread up to 23 points over 4 runs); one historical
-   submission scored 88 once in v1 but 64–80 in 16 re-runs. The source of the randomness was not
-   identified.
+   submission scored 88 once in v1 but 64–80 in 16 re-runs. In Wesnoth 1.18.5, `--rng-seed` calls
+   C `srand()`, but the default RNG and the local seed source for synced actions use
+   `boost::random_device`, so the judge's `--rng-seed` does not control them.
 2. **The forbidden-API scan and the sandbox cover only top-level `.lua` files.** Lua code written
    inline in `my_custom_ai.cfg` is neither scanned for those APIs nor sandboxed. (Found by reading
    the code; not exercised.)
