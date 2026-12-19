@@ -4,7 +4,7 @@ name = "Pfr Formalization"
 category = "Formal Math & Theorem Proving"
 language = "Lean 4"
 description = "Resolve proof obligations in the Lean 4 formalization of the Polynomial Freiman–Ruzsa conjecture (Gowers–Green–Manners–Tao 2023), involving Shannon entropy, Ruzsa distance, and subgroup covering arguments."
-version = "1.0.0"
+version = "1.1.0"
 status = "migrated"
 
 [environment]
