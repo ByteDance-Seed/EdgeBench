@@ -16,8 +16,11 @@
 
 Each task may define a ``rescale`` table in its task.toml with a ``kind``
 and associated parameters.  The :func:`rescale_score` function applies the
-mapping and clips the result to ``[0, 100]``.  Unknown or missing rescale
-configs fall back to ``clip(raw, 0, 100)``.
+mapping and clips the result to ``[0, 100]``.  A task without a rescale
+table gets no 0-100 score.  A rescale table that is present but malformed
+(unknown kind, missing or non-numeric parameters) is rejected by
+:func:`parse_rescale_spec` when the task is loaded, instead of silently
+scoring the raw value or crashing when the first result is graded.
 """
 
 from __future__ import annotations
@@ -40,21 +43,61 @@ class RescaleSpec:
     anchor_score: float | None = None
 
 
+_REQUIRED_FIELDS: dict[str, tuple[str, ...]] = {
+    "linear": ("lower", "upper"),
+    "min_linear": ("baseline", "expert"),
+    "min_linear_positive": ("baseline", "expert"),
+    "min_inverse_anchor": ("anchor_raw", "anchor_score"),
+    "compression_ratio_cropped_guarded": ("baseline", "expert"),
+    "log_anchor": ("anchor_raw", "anchor_score"),
+    "log_max": ("baseline", "expert"),
+    "log1p_max": ("baseline", "upper"),
+    "log_min": ("baseline", "expert"),
+    "piecewise_max": ("baseline", "rank30", "rank1", "super_anchor"),
+    "piecewise_min": ("baseline", "rank30", "rank1", "super_anchor"),
+    "piecewise_log_min": ("baseline", "rank30", "rank1", "super_anchor"),
+}
+
+_PARAMETER_FIELDS = (
+    "lower",
+    "upper",
+    "baseline",
+    "expert",
+    "rank30",
+    "rank1",
+    "super_anchor",
+    "anchor_raw",
+    "anchor_score",
+)
+
+
 def parse_rescale_spec(data: dict | None) -> RescaleSpec | None:
-    if not data or "kind" not in data:
+    if data is None:
         return None
-    return RescaleSpec(
-        kind=data["kind"],
-        lower=data.get("lower"),
-        upper=data.get("upper"),
-        baseline=data.get("baseline"),
-        expert=data.get("expert"),
-        rank30=data.get("rank30"),
-        rank1=data.get("rank1"),
-        super_anchor=data.get("super_anchor"),
-        anchor_raw=data.get("anchor_raw"),
-        anchor_score=data.get("anchor_score"),
-    )
+    if not isinstance(data, dict):
+        raise ValueError(f"score.rescale must be a table, got {type(data).__name__}")
+    if not data:
+        return None
+    unknown = sorted(set(data) - {"kind", *_PARAMETER_FIELDS})
+    if unknown:
+        raise ValueError(f"score.rescale has unknown keys: {', '.join(unknown)}")
+    kind = data.get("kind")
+    if kind not in _REQUIRED_FIELDS:
+        raise ValueError(
+            f"score.rescale.kind must be one of {sorted(_REQUIRED_FIELDS)}, got {kind!r}"
+        )
+    values: dict[str, float | None] = {}
+    for field in _PARAMETER_FIELDS:
+        value = data.get(field)
+        if value is None:
+            if field in _REQUIRED_FIELDS[kind]:
+                raise ValueError(f"score.rescale kind {kind!r} requires {field}")
+            values[field] = None
+            continue
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            raise ValueError(f"score.rescale.{field} must be a finite number, got {value!r}")
+        values[field] = float(value)
+    return RescaleSpec(kind=kind, **values)
 
 
 def _clip(v: float, lo: float = 0.0, hi: float = 100.0) -> float:
