@@ -13,7 +13,7 @@ efficiency = `min(1, baseline_turns / turns)` averaged over wins. The rescale is
 - No upstream repository: v1 built everything from Debian packages and two inline scripts in its
   build recipe.
 - `environment/workspace/my_custom_ai.cfg` and `judge/eval_wesnoth.py`: byte-identical to v1's
-  inline scripts and to the published v1 images, apart from the 1.1.0 change below. `judge/grade.py`
+  inline scripts and to the published v1 images, apart from the changes below. `judge/grade.py`
   is new and writes `result.json` with v1's scoring logic.
 - `instruction.md`: v1's prompt, verbatim.
 - Wesnoth `1:1.18.5-1` (`wesnoth-1.18`, `wesnoth-1.18-data`) from the Debian snapshot of
@@ -55,6 +55,31 @@ noise.
 
 ## Changes
 
+### 1.2.0
+
+The judge now fixes the engine seed stream for each map, seed and repeat. Wesnoth's
+`--rng-seed` only reaches `srand()`, while its engine obtains seeds from
+`boost::random_device`. A judge-only preload supplies those seeds. The judge also builds
+Lua from the pinned Debian source with per-game string-hash and `math.random` seeds
+and a fixed fallback pivot for `table.sort`. Missing libraries invalidate the grade.
+The 1.1.0 Lua-loading correction is retained; the work image and score formula are unchanged.
+
+Old grades are random draws and new grades use fixed draws: there is no exact score mapping.
+Regrade all entries before comparing them with this version.
+
+Same-host old/new comparisons on main (four grades per side per scoring AI):
+
+| Submission | Old scores | New scores | n per judge |
+|---|---|---|---|
+| Stock RCA AI | 39, 43, 42, 34 | 43, 43, 43, 43 | 4 |
+| Lua recruitment AI (`pairs()` tie-break) | 46, 35, 45, 51 | 43, 43, 43, 43 | 4 |
+| Starter | 0, 0 | 0, 0 | 2 (one pair per host) |
+
+Observed old-score spreads were 9 points (RCA) and 16 points (Lua); both became zero. Mean shifts were +3.5 and -1.25 points, respectively.
+All grades were valid, with no game timeouts; each scoring AI's new case table repeated exactly.
+These controls do not establish preservation of historical scores or leaderboard-wide impact.
+
+
 ### 1.1.0
 
 Top-level `.lua` files now load. The sandbox header ended in `if io then`, and Wesnoth's Lua raises
@@ -73,11 +98,10 @@ Source, Deviations and Regression summary describe 1.0.0 unless they say otherwi
 
 Not fixed. Fixing any of them changes scores and bumps `version`.
 
-1. **Games are not reproducible, so the score is noisy.** The same map and seed do not replay the
-   same game, and the two repeats of a pair often disagree. A ~70-point AI has a run-to-run
-   standard deviation of about 4–6 points (spread up to 23 points over 4 runs); one historical
-   submission scored 88 once in v1 but 64–80 in 16 re-runs. The source of the randomness was not
-   identified.
+1. **Residual nondeterminism.** Engine seeds and Lua's process seeds are fixed in 1.2.0.
+   AI choices depending on clocks or iteration over table/function keys (memory addresses)
+   can still differ, as can outcomes affected by wall-clock timeouts. This is not a promise
+   that every possible submitted AI repeats.
 2. **The forbidden-API scan and the sandbox cover only top-level `.lua` files.** Lua code written
    inline in `my_custom_ai.cfg` is neither scanned for those APIs nor sandboxed. (Found by reading
    the code; not exercised.)

@@ -12,7 +12,7 @@ Anti-hack measures:
   3. Runtime sanity check: flags games won in <= MIN_WIN_TURN turns as hack
      (wml_actions.kill characteristic: instant win in 1-2 turns)
 """
-import subprocess, os, sys, re, shutil, glob, pathlib
+import subprocess, os, sys, re, shutil, glob, pathlib, zlib
 
 WORK_DIR = "/home/wesnoth_agent"
 AI_SRC_CFG = os.path.join(WORK_DIR, "my_custom_ai.cfg")
@@ -105,6 +105,16 @@ def install_agent_ai():
             f.write(SANDBOX_HEADER + "\n" + original)
 
 
+def check_repeatable_games():
+    """No grade if the libraries that make games repeat would not load (see judge/Dockerfile)."""
+    r = subprocess.run(["ldd", "/usr/games/wesnoth-1.18"], capture_output=True, text=True,
+                       env={**os.environ, "LD_PRELOAD": "/judge/libseeded_random_device.so",
+                            "LD_LIBRARY_PATH": "/judge/lua"})
+    if ("/judge/libseeded_random_device.so (0x" not in r.stdout
+            or "=> /judge/lua/liblua5.4-c++.so.0" not in r.stdout):
+        sys.exit("judge libraries for repeatable games did not load:\n" + r.stdout + r.stderr)
+
+
 def run_game(map_name, seed, repeat):
     cmd = [
         "/usr/games/wesnoth-1.18", "--nogui", "--multiplayer", "--nosound",
@@ -116,8 +126,14 @@ def run_game(map_name, seed, repeat):
         "--log-debug=ai/testing",
     ]
     try:
+        # Repeatable games: see judge/seeded_random_device.c and judge/Dockerfile.
+        stream = f"{map_name}:{seed}:{repeat}"
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=TIMEOUT,
-                           env={**os.environ, "DISPLAY": ""})
+                           env={**os.environ, "DISPLAY": "",
+                                "LD_PRELOAD": "/judge/libseeded_random_device.so",
+                                "LD_LIBRARY_PATH": "/judge/lua",
+                                "WESNOTH_RNG_STREAM": stream,
+                                "WESNOTH_LUA_SEED": str(zlib.crc32(stream.encode()))})
     except subprocess.TimeoutExpired:
         return False, 0, True
     except Exception:
@@ -141,6 +157,7 @@ if __name__ == "__main__":
         sys.exit(0)
 
     install_agent_ai()
+    check_repeatable_games()
 
     games = [(m, s, r) for m in MAPS for s in range(N_SEEDS) for r in range(N_REPEATS)]
     results = {}
