@@ -4,7 +4,7 @@ name = "Lean Analysis Proofs"
 category = "Formal Math & Theorem Proving"
 language = "Lean 4"
 description = "Complete proof obligations across a multi-file Lean 4 project formalizing results in real and functional analysis. Proofs are checked transitively: a theorem counts only if its entire dependency chain is fully proved."
-version = "1.0.0"
+version = "1.1.0"
 status = "migrated"
 
 [environment]

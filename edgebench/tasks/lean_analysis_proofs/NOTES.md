@@ -46,6 +46,24 @@ deterministic. Raw score; 0..100 = 100 x raw.
 
 Scores and `eval_lean` summaries match exactly and equal the historical v1 scores.
 
+## Changes
+
+### 1.1.0
+
+Two statements had no sound proof as written (#31): `Chapter11.PiecewiseConstantOn.div`
+(`Analysis/Section_11_2.lean`) constrained `f` twice instead of `f` and `g`, and in
+`Chapter11.MajorizesOn.anti_symm` (`Analysis/Section_11_3.lean`) the missing parentheses gave
+`∀ x ∈ I` the whole `↔`. Both now match the teorth/analysis fixes (`e2942c2`, `8372dbf`), in the
+workspace and in the judge's reference copy. The grading code is unchanged.
+
+A submission that proves `MajorizesOn.trans` and the corrected `anti_symm` and `div` scored
+0.000345 (1/2901) on the 1.0.0 judge, which counted the two corrected statements as
+`type_changed`, and scores 0.001034 (3/2901) on 1.1.0. The unsolved starter and a submission with
+proofs in `Section_4_1.lean` only keep the 1.0.0 statements and score the same on both; there the
+two old statements now count as `type_changed` instead of `remaining_bad`. Only these three
+submissions were regraded; scores of past runs were not. Source, Deviations and Regression
+summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
