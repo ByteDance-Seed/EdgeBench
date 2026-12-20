@@ -42,14 +42,33 @@ each. Raw score; 0..100 in brackets.
 Deterministic rows match exactly, including summaries. The time-bounded submissions differ by at
 most 0.05 points on 0..100, within the run-to-run spread of either image.
 
+## Changes
+
+### 2.0.0
+
+Raise the replay turn limit from `2*N*N` to `2000*N*N` and the per-replay timeout
+from 60 to 600 seconds. Document the remaining safety limit in both workspace READMEs.
+The old cap truncated valid paths and limited the total raw score to 92304 (21.02/100).
+The score anchors, cases and solution runtime limit are unchanged.
+
+On identical frozen output sets, a grid-only solver moved from raw 73442 to 141895
+(16.44 to 33.32/100); two other selected versions moved from 20.70 to 38.91 and
+20.96–21.02 to 36.59–39.31 (five sets each, respectively one, one and five distinct sets).
+Full judge comparisons on the same host preserved the greedy control (raw 17960),
+invalid-output control (0), and starter (3418), two runs per judge.
+These are selected versions from one optimization run, not leaderboard coverage.
+
+This changes which turns count. Existing scores cannot be converted: regrade archived
+submissions and keep versions separate. Paths ending below the old turn cap retain their
+raw scores when both replays complete; capped paths can gain or fail later validation.
+The higher cap remains a safety limit, not an optimal-score anchor. No measured submission
+establishes that the existing top anchors are attainable. Source, Deviations and Regression
+summary above describe 1.0.0.
+
 ## Known issues
 
-Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
+Remaining issues inherited from v1. Fixing them may change scores and requires a version bump.
 
-1. **Undocumented turn cap: the task saturates at 21/100.** The tester stops each replay at
-   `2·N²` turns, which no document mentions, so the raw score cannot exceed 92304 (21.02 on 0..100).
-   The rescale anchors (rank 1 = 330195) are unreachable, and the top of the leaderboard cannot be
-   separated; one historical submission already hits the cap on every case.
 2. **The "random" destinations are given to the solution.** Each input contains the full
    destination list, so the adventurer is deterministic, although the README says its choice is
    random.

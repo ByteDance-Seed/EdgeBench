@@ -60,7 +60,7 @@ def main():
     revealed = set()
     revealed.add(entrance)
     destination = None
-    max_turns = N * N * 2
+    max_turns = N * N * 2000
     out_idx = 0
     turns = 0
     cutoff = False
