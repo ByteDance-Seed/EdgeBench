@@ -78,7 +78,7 @@ Same-host old/new comparisons on main (four grades per side per scoring AI):
 Observed old-score spreads were 9 points (RCA) and 16 points (Lua); both became zero. Mean shifts were +3.5 and -1.25 points, respectively.
 All grades were valid, with no game timeouts; each scoring AI's new case table repeated exactly.
 These controls do not establish preservation of historical scores or leaderboard-wide impact.
-
+Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/76
 
 ### 1.1.0
 
