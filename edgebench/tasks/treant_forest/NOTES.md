@@ -63,7 +63,7 @@ submissions and keep versions separate. Paths ending below the old turn cap reta
 raw scores when both replays complete; capped paths can gain or fail later validation.
 The higher cap remains a safety limit, not an optimal-score anchor. No measured submission
 establishes that the existing top anchors are attainable. Source, Deviations and Regression
-summary above describe 1.0.0.
+summary above describe 1.0.0. Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/72
 
 ## Known issues
 
