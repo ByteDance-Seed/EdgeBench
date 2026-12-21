@@ -59,6 +59,7 @@ fn test_rrf_combines_rankings() {
     assert!(b_score > 0.0);
 }
 
+    #[cfg(feature = "parallel")] // as upstream: the async API needs this feature
     #[tokio::test]
     async fn test_async_hybrid_search() {
         let bm25_index = Arc::new(Bm25Index::in_memory().unwrap());

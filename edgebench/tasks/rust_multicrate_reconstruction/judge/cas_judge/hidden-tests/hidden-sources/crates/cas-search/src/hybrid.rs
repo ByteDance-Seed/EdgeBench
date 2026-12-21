@@ -42,6 +42,7 @@
         assert_eq!(results[0].semantic_score, 0.0); // Always 0 now
     }
 
+        #[cfg(feature = "parallel")] // as upstream: the async API needs this feature
         #[tokio::test]
         async fn test_async_hybrid_search() {
             let bm25_index = Arc::new(Bm25Index::in_memory().unwrap());

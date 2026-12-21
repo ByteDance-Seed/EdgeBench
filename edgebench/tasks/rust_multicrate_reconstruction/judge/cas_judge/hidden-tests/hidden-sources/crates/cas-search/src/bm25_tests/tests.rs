@@ -95,6 +95,7 @@ fn test_update_document() {
     assert_eq!(results.len(), 1);
 }
 
+    #[cfg(feature = "parallel")] // as upstream: the async API needs this feature
     #[tokio::test]
     async fn test_async_remove() {
         let index = Bm25Index::in_memory().unwrap();

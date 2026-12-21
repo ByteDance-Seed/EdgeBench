@@ -1,3 +1,7 @@
+// Appended after the file's own `proptest!` block, so these tests need their own.
+proptest! {
+    #![proptest_config(ProptestConfig::with_cases(20))]
+
     #[test]
     fn search_never_crashes(query in search_query_strategy()) {
         // This is a property test that would need a real CAS instance
@@ -25,3 +29,4 @@
         let valid_types = ["task", "bug", "feature", "epic", "chore"];
         prop_assert!(valid_types.contains(&task_type.as_str()));
     }
+}
