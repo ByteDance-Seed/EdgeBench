@@ -65,15 +65,22 @@ judged game also needs the same seed, agent RNG initialization, Python hash seed
 
 Old scores have no one-to-one map: regrade. The scoring formula and scale are unchanged, but
 random games are replaced by ten fixed seeded games, each played twice, on a neutral date.
-In the same-host historical comparison (unchanged task sources and old judge image key), our test
-bot scored 5.465–14.495 out of 100 (n=12), then 14.5 on all 12 fixed-judge gradings.
+Old and new judge on the same submissions and host, three interleaved runs each, on 0..100:
+
+| Submission | 1.0.0 | 1.1.0 |
+|---|---|---|
+| Gameplay bot | 10.995–20.830 | 14.500 every run |
+| Bot without descending | 6.435–11.775 | 7.260 every run |
+| Starter | 0.080–0.200 | 0.090 every run |
+
+An earlier comparison of the gameplay bot gave 5.465–14.495 (n=12), then 14.500 on all 12 runs.
 This is a repeatability fix, not evidence that the fixed seed set preserves every agent's expected score.
 
 Limits: the 20 games are 10 distinct games counted twice unless the agent itself varies. Agents that
 use external randomness or their own timing can still vary; host-dependent timeouts remain.
 Local reproduction needs the same core seed, agent RNG initialization, Python hash seed and calendar
 conditions. The private core seeding API is tied to the pinned NLE version; an NLE upgrade needs a
-repeatability check. Source, Deviations and Regression summary describe 1.0.0.
+repeatability check. Source, Deviations and Regression summary describe 1.0.0. Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/74
 
 ## Known issues
 
