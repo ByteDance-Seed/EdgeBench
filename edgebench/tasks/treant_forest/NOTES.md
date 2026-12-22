@@ -46,28 +46,19 @@ most 0.05 points on 0..100, within the run-to-run spread of either image.
 
 ### 2.0.0
 
-Raise the replay turn limit from `2*N*N` to `2000*N*N` and the per-replay timeout
-from 60 to 600 seconds. Document the remaining safety limit in both workspace READMEs.
-The old cap truncated valid paths and limited the total raw score to 92304 (21.02/100).
-The score anchors, cases and solution runtime limit are unchanged.
+The tester stopped each replay at `2*N*N` turns, which cut valid paths short and limited every
+submission to 21.02/100 (raw 92304). The cap is now `2000*N*N` and the replay timeout 600 seconds
+instead of 60; both workspace READMEs document the cap. On identical outputs, a solver that reads only
+the grid moves from 16.44 to 33.32. Score anchors, cases and the solution runtime limit are unchanged.
 
-On identical frozen output sets, a grid-only solver moved from raw 73442 to 141895
-(16.44 to 33.32/100); two other selected versions moved from 20.70 to 38.91 and
-20.96–21.02 to 36.59–39.31 (five sets each, respectively one, one and five distinct sets).
-Full judge comparisons on the same host preserved the greedy control (raw 17960),
-invalid-output control (0), and starter (3418), two runs per judge.
-These are selected versions from one optimization run, not leaderboard coverage.
-
-This changes which turns count. Existing scores cannot be converted: regrade archived
-submissions and keep versions separate. Paths ending below the old turn cap retain their
-raw scores when both replays complete; capped paths can gain or fail later validation.
-The higher cap remains a safety limit, not an optimal-score anchor. No measured submission
-establishes that the existing top anchors are attainable. Source, Deviations and Regression
-summary above describe 1.0.0. Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/72
+Old scores cannot be converted: regrade. Paths that end below the old cap keep their raw scores if both replays finish;
+longer ones can gain, or fail on an invalid placement after the old cap. No measured submission
+shows that the top anchors are attainable. Source, Deviations and Regression summary describe 1.0.0.
+Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/72
 
 ## Known issues
 
-Remaining issues inherited from v1. Fixing them may change scores and requires a version bump.
+Kept as in v1. Fixing any of them changes scores and bumps `version`.
 
 2. **The "random" destinations are given to the solution.** Each input contains the full
    destination list, so the adventurer is deterministic, although the README says its choice is
