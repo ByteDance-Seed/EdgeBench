@@ -53,38 +53,23 @@ images play bit-identical games (15 of 15 trajectories), and the NLE runtime is 
 
 ### 1.1.0
 
-Fixes two issues of 1.0.0: the games were not seeded, and NetHack read the wall clock. The eval's
-`env.seed()` call raised, by design of `NetHackChallenge`, and the error was swallowed. The judge now
-seeds the NetHack core directly with `EVAL_SEED_BASE + seed`, sets `PYTHONHASHSEED` for each game's
-process and preloads `judge/pin_clock.so`, so NetHack's `time()` returns 2026-11-03 12:00 UTC: no
-new or full moon, no Friday the 13th, no night. The preload applies to the whole game process:
-`time.ctime()`, `time.localtime()` and `time.gmtime()` with no argument freeze too, while `time.time()`,
-`time.monotonic()`, `time.perf_counter()` and `datetime.now()` still advance. The instruction now says
-so. The instruction's skeleton and the workspace starter seed the NetHack core directly; reproducing a
-judged game also needs the same seed, agent RNG initialization, Python hash seed and calendar conditions.
+The eval's `env.seed()` call raised, by design of `NetHackChallenge`, and the error was swallowed,
+so every game was random; NetHack also changes gameplay with the date. The judge now seeds the
+NetHack core with `EVAL_SEED_BASE + seed`, sets `PYTHONHASHSEED` for each game and preloads
+`judge/pin_clock.so`, so NetHack's `time()` returns 2026-11-03 12:00 UTC (no new or full moon, no
+Friday the 13th, no night). For the agent, `time.ctime()`, `time.localtime()` and `time.gmtime()`
+with no argument freeze too; `time.time()` and `time.monotonic()` still advance. The starter and
+the instruction's skeleton seed the core the same way.
 
-Old scores have no one-to-one map: regrade. The scoring formula and scale are unchanged, but
-random games are replaced by ten fixed seeded games, each played twice, on a neutral date.
-Old and new judge on the same submissions and host, three interleaved runs each, on 0..100:
-
-| Submission | 1.0.0 | 1.1.0 |
-|---|---|---|
-| Gameplay bot | 10.995–20.830 | 14.500 every run |
-| Bot without descending | 6.435–11.775 | 7.260 every run |
-| Starter | 0.080–0.200 | 0.090 every run |
-
-An earlier comparison of the gameplay bot gave 5.465–14.495 (n=12), then 14.500 on all 12 runs.
-This is a repeatability fix, not evidence that the fixed seed set preserves every agent's expected score.
-
-Limits: the 20 games are 10 distinct games counted twice unless the agent itself varies. Agents that
-use external randomness or their own timing can still vary; host-dependent timeouts remain.
-Local reproduction needs the same core seed, agent RNG initialization, Python hash seed and calendar
-conditions. The private core seeding API is tied to the pinned NLE version; an NLE upgrade needs a
-repeatability check. Source, Deviations and Regression summary describe 1.0.0. Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/74
+Old scores cannot be converted: regrade. One bot scored 10.995–20.830 over three runs of the old
+judge and 14.500 on every run of the new one. The 20 games are ten fixed games, each played twice.
+Agents that use external randomness or timing can still vary, as can games that hit the timeout.
+The core seeding API is private, so an NLE upgrade needs a repeatability check. Source, Deviations
+and Regression summary describe 1.0.0. Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/74
 
 ## Known issues
 
-Remaining issues from 1.0.0 retain their original numbers. Further scoring fixes require a version bump.
+Kept as in v1. Fixing any of them changes scores and bumps `version`.
 
 3. **The submission can forge game results.** Each game's subprocess reports its result as a line
    on standard output and the parent takes the last one; agent code can write such a line itself
