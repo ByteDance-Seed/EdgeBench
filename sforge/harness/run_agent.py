@@ -856,9 +856,8 @@ def run_agent(
             except Exception:
                 pass
 
-            # Drain pending judge evaluations before querying final results
-            # Judge workers run concurrently; allow one full grader timeout
-            # plus a minute for setup and report collection, with the existing floor.
+            # Drain pending judge evaluations before querying final results; allow one
+            # full judge timeout plus a minute for setup and report collection
             drain_timeout = max(900, task_spec.judge.timeout + 60)
             drain_deadline = time.time() + drain_timeout
             while time.time() < drain_deadline:
