@@ -57,27 +57,15 @@ noise.
 
 ### 1.2.0
 
-The judge now fixes the engine seed stream for each map, seed and repeat. Wesnoth's
-`--rng-seed` only reaches `srand()`, while its engine obtains seeds from
-`boost::random_device`. A judge-only preload supplies those seeds. The judge also builds
-Lua from the pinned Debian source with per-game string-hash and `math.random` seeds
-and a fixed fallback pivot for `table.sort`. Missing libraries invalidate the grade.
-The 1.1.0 Lua-loading correction is retained; the work image and score formula are unchanged.
+Wesnoth's `--rng-seed` only reaches `srand()`,
+while the engine takes its seeds from `boost::random_device`, and Lua seeds itself from the clock
+and memory addresses. The judge now preloads a library that supplies fixed engine seeds per map,
+seed and repeat, and loads Lua rebuilt from the pinned Debian source with fixed string-hash and
+`math.random` seeds and a fixed `table.sort` fallback pivot. If either library is missing, the grade
+is invalid. The work image and score formula are unchanged.
 
-Old grades are random draws and new grades use fixed draws: there is no exact score mapping.
-Regrade all entries before comparing them with this version.
-
-Same-host old/new comparisons on main (four grades per side per scoring AI):
-
-| Submission | Old scores | New scores | n per judge |
-|---|---|---|---|
-| Stock RCA AI | 39, 43, 42, 34 | 43, 43, 43, 43 | 4 |
-| Lua recruitment AI (`pairs()` tie-break) | 46, 35, 45, 51 | 43, 43, 43, 43 | 4 |
-| Starter | 0, 0 | 0, 0 | 2 (one pair per host) |
-
-Observed old-score spreads were 9 points (RCA) and 16 points (Lua); both became zero. Mean shifts were +3.5 and -1.25 points, respectively.
-All grades were valid, with no game timeouts; each scoring AI's new case table repeated exactly.
-These controls do not establish preservation of historical scores or leaderboard-wide impact.
+Old scores are random draws and cannot be converted: regrade. Over four grades each, the stock RCA
+AI went from 34–43 to 43 every time, and a Lua recruitment AI from 35–51 to 43 every time.
 Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/76
 
 ### 1.1.0
@@ -98,10 +86,8 @@ Source, Deviations and Regression summary describe 1.0.0 unless they say otherwi
 
 Not fixed. Fixing any of them changes scores and bumps `version`.
 
-1. **Residual nondeterminism.** Engine seeds and Lua's process seeds are fixed in 1.2.0.
-   AI choices depending on clocks or iteration over table/function keys (memory addresses)
-   can still differ, as can outcomes affected by wall-clock timeouts. This is not a promise
-   that every possible submitted AI repeats.
+1. **Some AIs can still vary.** Choices that depend on clocks or on iteration over table or function
+   keys (memory addresses) can differ between runs, as can games that hit the wall-clock timeout.
 2. **The forbidden-API scan and the sandbox cover only top-level `.lua` files.** Lua code written
    inline in `my_custom_ai.cfg` is neither scanned for those APIs nor sandboxed. (Found by reading
    the code; not exercised.)
