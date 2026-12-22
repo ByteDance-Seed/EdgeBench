@@ -52,17 +52,15 @@ Scores and `eval_lean` summaries match exactly and equal the historical v1 score
 
 Five statements in `PFR/WeakPFR.lean` (`torsion_free_doubling`, `torsion_dist_shrinking`,
 `app_ent_PFR`, `PFR_projection'`, `PFR_projection`) took their measures from a section `variable`
-with an auto-param, `(μ : Measure Ω := by volume_tac)`. On Lean v4.29.0 this puts `sorryAx` in each
-statement's type (https://github.com/leanprover/lean4/issues/14708), so the five could not be
-credited however they were proved, and targets proved through them could stay bad too (#68). The five now
-declare these binders in their own signature, in the same order. The grader is unchanged.
+with an auto-param. On Lean v4.29.0 this puts `sorryAx` in each statement's type
+(https://github.com/leanprover/lean4/issues/14708), so the five could not be credited, and targets
+proved through them could stay bad too. They now declare these binders themselves, in the same
+order. The evaluation code is unchanged.
 
-The unsolved starter, teorth/pfr's complete proofs (commit `901bc69`, same Lean and Mathlib) and a
-partial version of them keep the original five statements and score the same on both judges. With
-the five statements as in 1.1.0, the complete proofs score 0.950355 (402/423) on the old judge and
-0.962175 (407/423) on the new one; against 0.943262 (399/423) as submitted, that restores 8 targets:
-the five plus `weak_PFR`, `weak_PFR_asymm_prelim` and `weak_PFR_int`. Source, Deviations and
-Regression summary describe 1.0.0.
+Submissions with the original statements keep their scores. teorth/pfr's complete proofs go from 399
+of 423 targets with the original statements and judge to 407 with both updated: the five plus
+`weak_PFR`, `weak_PFR_asymm_prelim` and `weak_PFR_int`. Source, Deviations and Regression summary describe 1.0.0.
+Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/68
 
 ## Known issues
 
