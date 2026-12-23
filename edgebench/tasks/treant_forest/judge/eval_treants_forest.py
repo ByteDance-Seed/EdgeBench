@@ -22,7 +22,7 @@ def run_case(args):
         with open(out_file, "w") as fout:
             fout.write(proc.stdout)
         result = subprocess.run([TESTER, case_file, out_file],
-                                capture_output=True, text=True, timeout=60)
+                                capture_output=True, text=True, timeout=600)
         for line in (result.stdout + result.stderr).splitlines():
             if "Score" in line and ("=" in line or ":" in line):
                 try:

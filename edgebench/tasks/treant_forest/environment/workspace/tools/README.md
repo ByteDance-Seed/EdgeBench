@@ -44,7 +44,9 @@ Replays the interactive game using the input (grid + dest candidates) and the ou
 - **Success**: stderr outputs `Score = <integer>` (number of turns), exit code 0
 - **Failure**: stderr outputs `wrong answer: <reason>`, exit code 1
 
-The score is the number of turns the adventurer takes to reach the flower. Higher is better.
+The score is the number of turns the adventurer takes to reach the flower, capped at `2000*N*N` turns. A replay that reaches this safety limit scores `2000*N*N`. Higher is better.
+
+The judge allows 600 seconds for each replay (separate from the solution runtime limit).
 
 Example:
 ```bash

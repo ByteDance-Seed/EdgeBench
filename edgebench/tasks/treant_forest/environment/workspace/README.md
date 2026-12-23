@@ -35,6 +35,9 @@ The game is turn-based. Each turn:
 
 The **absolute score** for a test case is the number of turns the adventurer takes to reach the flower.
 
+The tester stops a replay after $2000N^2$ turns and scores it $2000N^2$.
+This safety limit also applies if the adventurer has not reached the flower.
+
 **Goal: Maximize turns (higher is better).**
 
 ## Input Format

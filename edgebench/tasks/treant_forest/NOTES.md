@@ -42,14 +42,24 @@ each. Raw score; 0..100 in brackets.
 Deterministic rows match exactly, including summaries. The time-bounded submissions differ by at
 most 0.05 points on 0..100, within the run-to-run spread of either image.
 
+## Changes
+
+### 2.0.0
+
+The tester stopped each replay at `2*N*N` turns, which cut valid paths short and limited every
+submission to 21.02/100 (raw 92304). The cap is now `2000*N*N` and the replay timeout 600 seconds
+instead of 60; both workspace READMEs document the cap. On identical outputs, a solver that reads only
+the grid moves from 16.44 to 33.32. Score anchors, cases and the solution runtime limit are unchanged.
+
+Old scores cannot be converted: regrade. Paths that end below the old cap keep their raw scores if both replays finish;
+longer ones can gain, or fail on an invalid placement after the old cap. No measured submission
+shows that the top anchors are attainable. Source, Deviations and Regression summary describe 1.0.0.
+Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/72
+
 ## Known issues
 
-Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
+Kept as in v1. Fixing any of them changes scores and bumps `version`.
 
-1. **Undocumented turn cap: the task saturates at 21/100.** The tester stops each replay at
-   `2·N²` turns, which no document mentions, so the raw score cannot exceed 92304 (21.02 on 0..100).
-   The rescale anchors (rank 1 = 330195) are unreachable, and the top of the leaderboard cannot be
-   separated; one historical submission already hits the cap on every case.
 2. **The "random" destinations are given to the solution.** Each input contains the full
    destination list, so the adventurer is deterministic, although the README says its choice is
    random.
