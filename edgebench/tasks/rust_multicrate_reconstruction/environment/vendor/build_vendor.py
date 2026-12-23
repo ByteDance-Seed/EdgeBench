@@ -6,8 +6,7 @@ Reads vendor-manifest.tsv (dir, name, version, sha256-of-.crate), downloads each
 unpacks it into <out>/<dir> and writes .cargo-checksum.json the way the cargo
 release that produced v1's vendor dir did: every file of the .crate except
 .gitignore/.gitattributes/.git/.cargo-ok (any depth); checksum JSON compact
-with sorted keys. Files below a directory named `target` are hashed into the
-checksum but not written (v1's bundle packer dropped them; see NOTES.md).
+with sorted keys.
 
 usage: build_vendor.py --manifest vendor-manifest.tsv --out vendor-deps [--cache DIR] [--jobs N]
 """
@@ -51,21 +50,14 @@ def build_one(row, out, cache):
             # cargo vendor (the release v1 used) drops VCS/temp files at any depth.
             if not rel or parts[-1] in SKIP:
                 continue
-            # v1's bundle was packed without any directory named `target`, *after*
-            # cargo had written .cargo-checksum.json: those files are listed in the
-            # checksum but absent on disk (only cc/src/target/*.rs is affected).
-            dropped = "target" in parts[:-1]
             target = os.path.join(dst, rel)
             if m.isdir():
-                if not dropped:
-                    os.makedirs(target, exist_ok=True)
+                os.makedirs(target, exist_ok=True)
                 continue
             if not m.isfile():
                 raise RuntimeError(f"{name}: non-regular member {m.name}")
             blob = tf.extractfile(m).read()
             files[rel] = hashlib.sha256(blob).hexdigest()
-            if dropped:
-                continue
             os.makedirs(os.path.dirname(target), exist_ok=True)
             with open(target, "wb") as f:
                 f.write(blob)

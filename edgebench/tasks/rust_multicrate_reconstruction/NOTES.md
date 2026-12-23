@@ -10,11 +10,11 @@ names). Raw score = a weighted L0–L9 layer score, 0..100 (maximize). The resca
 
 - Workspace (`agent-start/` and its README, 2,128 files) and the judge's scorer, hidden test
   sources and manifest (`judge/cas_judge/`): the task authors' v1 bundle (not public), identical by
-  sha256 and mode to the published v1 images.
+  sha256 and mode to the published v1 images, except the four hidden test files changed in 1.1.0.
 - `environment/vendor/claude_rs/`: a path dependency that is not on crates.io, committed (692 KB).
 - The other 740 vendored crates (1.1 GB) are rebuilt at build time from crates.io by
   `build_vendor.py`, each `.crate` checked against `vendor-manifest.tsv`, reproducing v1's vendor
-  layout byte for byte (including a v1 packing defect, Known issue 1).
+  layout, restoring the source files lost by v1 packing (see Changes).
 - Rust 1.88.0 installed by `setup_toolchain.sh`, replaying v1's rustup steps with pinned versions
   and checked file by file against v1's toolchain; apt from a dated Debian snapshot. Base:
   `bases/rust`.
@@ -46,23 +46,34 @@ tests.
 
 Old and new agree exactly. Historical 2 was an infrastructure failure in v1 (invalid); neither
 image reproduces it. The best historical score (27.37 of 310 submissions) sits just under the
-ceiling set by Known issue 1.
+ceiling set by the missing `cc` files in version 1.0.0.
+
+## Changes
+
+### 1.1.0
+
+Nine of the 14 scored crates could not pass any test with the supplied dependencies, because files the judge supplies did not build:
+
+- `build_vendor.py` keeps `cc/src/target/{apple,generated,llvm,parser}.rs`, in both images. v1's
+  bundle had lost them, so Cargo refused the vendored `cc` and every crate that builds it.
+- Four hidden test snippets now compile where the scorer appends them: the cas-cli property tests
+  get their own `proptest!` block, and three cas-search async tests get the
+  `#[cfg(feature = "parallel")]` gate they have upstream, so the default build skips them.
+
+The unchanged starter moves from 1.4711 to 4.7352 and a real solver submission from 17.1997 to
+34.8470. With only the first fix the starter scores 3.8189, the score recorded on macOS. Old scores
+cannot be converted: regrade. A grade now takes about 24-29 minutes instead of 5-6. Source
+(except the vendored crates), Deviations and Regression summary describe 1.0.0. Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/80
 
 ## Known issues
 
-Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
+Kept as in v1. Fixing any of them changes scores and bumps `version`.
 
-1. **The vendored `cc` crate is broken, capping the reachable score at about 28.44.** v1's bundle
-   lost four source files of `cc`, so every crate that builds `cc` fails its tests immediately and
-   scores 0. Repairing it offline means rewriting those files from scratch.
-2. **Some hidden tests cannot compile.** With `cc` repaired, three injected test targets still fail
-   to compile (async tests injected without their feature gate; proptest-style tests appended
-   outside the `proptest!` block), so two crates (22 points) would score 0 whatever the
-   implementation. This is hidden today by issue 1.
+2. **Fixed totals are higher than the number of tests that run.** Tests that do not run count as
+   failed. The reference passes all 128 cas-search tests that run and gets 128/136; the three async
+   tests that the default build skips are among those that do not run.
 3. **No local scorer.** The workspace README says to run `bash score.sh` from the task root, but
    there is none in the work image.
-4. The recorded empty-skeleton score (3.8189, from a macOS run) differs from the Linux images' 1.4711
-   because of issue 1.
 5. **Test-count inflation beats every real submission.** Passed tests are counted over
    `max(discovered, expected)`, so adding many trivial tests to a library module raises the score
    above the best historical submission.
