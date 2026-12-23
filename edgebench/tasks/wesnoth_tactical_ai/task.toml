@@ -4,7 +4,7 @@ name = "Wesnoth Tactical Ai"
 category = "Interactive Games & Simulators"
 language = "Python"
 description = "Write tactical AI logic for Battle for Wesnoth that defeats the built-in AI through custom recruitment, focus-fire targeting, terrain exploitation, and village-capture timing across multiple maps."
-version = "1.1.0"
+version = "1.2.0"
 status = "migrated"
 
 [environment]
@@ -27,8 +27,8 @@ cpus = 4
 memory = "8g"
 # Official leaderboard limits (v1 kept them only in the experiment YAMLs).
 # eval_wesnoth.py plays 60 games (3 maps x 10 seeds x 2 repeats) one after another, each `wesnoth
-# --nogui` under a 180 s wall-clock timeout and at most 50 turns. Games use --rng-seed, so results
-# are deterministic up to per-game timeouts (see NOTES.md).
+# --nogui` under a 180 s wall-clock timeout and at most 50 turns. Engine and Lua seeds are fixed
+# per map, seed and repeat. Clock/address-dependent AI choices and timeouts can still vary (NOTES.md).
 
 [score]
 direction = "maximize"
