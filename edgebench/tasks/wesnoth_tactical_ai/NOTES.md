@@ -65,7 +65,7 @@ seed and repeat, and loads Lua rebuilt from the pinned Debian source with fixed 
 is invalid. The work image and score formula are unchanged.
 
 Old scores are random draws and cannot be converted: regrade. Over four grades each, the stock RCA
-AI went from 34–43 to 43 every time, and a Lua recruitment AI from 35–51 to 43 every time.
+AI went from 33–49 to 43 every time, and a Lua recruitment AI from 33–44 to 43 every time.
 Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/76
 
 ### 1.1.0
