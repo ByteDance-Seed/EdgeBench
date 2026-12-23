@@ -46,6 +46,22 @@ Lean grading is deterministic. Raw score; 0..100 = 100 x raw.
 
 Scores and `eval_lean` summaries match exactly and equal the historical v1 scores.
 
+## Changes
+
+### 1.1.0
+
+Five statements in `PFR/WeakPFR.lean` (`torsion_free_doubling`, `torsion_dist_shrinking`,
+`app_ent_PFR`, `PFR_projection'`, `PFR_projection`) took their measures from a section `variable`
+with an auto-param. On Lean v4.29.0 this puts `sorryAx` in each statement's type
+(https://github.com/leanprover/lean4/issues/14708), so the five could not be credited, and targets
+proved through them could stay bad too. They now declare these binders themselves, in the same
+order. The evaluation code is unchanged.
+
+Submissions with the original statements keep their scores. teorth/pfr's complete proofs go from 399
+of 423 targets with the original statements and judge to 407 with both updated: the five plus
+`weak_PFR`, `weak_PFR_asymm_prelim` and `weak_PFR_int`. Source, Deviations and Regression summary describe 1.0.0.
+Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/68
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
