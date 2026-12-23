@@ -1,7 +1,7 @@
 # nethack_dungeon_agent
 
 The agent writes `agent.py` exporting `get_action(obs, info, step) -> int`. The judge plays 20
-NetHack games (`NetHackChallenge-v0` from `nle==1.2.0`; "10 seeds × 2 repeats"), each in its own
+NetHack games (`NetHackChallenge-v0` from `nle==1.2.0`; core seeds 1729-1748), each in its own
 subprocess, at most 5000 steps and 120 s wall clock per game. A game's score is the highest
 in-game score seen during the episode; games with score 0, a crash or a timeout count 0. Raw score
 = the mean over the 20 games (maximize). The rescale is the v1 one (`linear` 0..1000 -> 0..100).
@@ -54,15 +54,15 @@ images play bit-identical games (15 of 15 trajectories), and the NLE runtime is 
 ### 1.1.0
 
 The eval's `env.seed()` call raised, by design of `NetHackChallenge`, and the error was swallowed,
-so every game was random; NetHack also changes gameplay with the date. The judge now seeds the
-NetHack core with `EVAL_SEED_BASE + seed`, sets `PYTHONHASHSEED` for each game and preloads
+so every game was random; NetHack also changes gameplay with the date. The judge now gives
+each of the 20 games its own core seed (1729-1748), sets `PYTHONHASHSEED` for each game and preloads
 `judge/pin_clock.so`, so NetHack's `time()` returns 2026-11-03 12:00 UTC (no new or full moon, no
 Friday the 13th, no night). For the agent, `time.ctime()`, `time.localtime()` and `time.gmtime()`
 with no argument freeze too; `time.time()` and `time.monotonic()` still advance. The starter and
 the instruction's skeleton seed the core the same way.
 
-Old scores cannot be converted: regrade. One bot scored 10.995–20.830 over three runs of the old
-judge and 14.500 on every run of the new one. The 20 games are ten fixed games, each played twice.
+Old scores cannot be converted: regrade. One bot scored 7.105–13.825 over three runs of the old
+judge and 14.780 on every run of the new one.
 Agents that use external randomness or timing can still vary, as can games that hit the timeout.
 The core seeding API is private, so an NLE upgrade needs a repeatability check. Source, Deviations
 and Regression summary describe 1.0.0. Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/74

@@ -195,7 +195,8 @@ def main():
     results = []
     for seed in range(N_SEEDS):
         for repeat in range(REPEATS_PER_SEED):
-            _, status, score = run_seed_subprocess(seed)
+            # Each repeat is its own game, so a grade samples N_SEEDS * REPEATS_PER_SEED games.
+            _, status, score = run_seed_subprocess(seed * REPEATS_PER_SEED + repeat)
             results.append((seed, repeat, status, score))
 
     ok = 0

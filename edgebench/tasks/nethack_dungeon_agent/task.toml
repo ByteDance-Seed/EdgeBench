@@ -26,7 +26,7 @@ timeout_sec = 3600
 cpus = 4
 memory = "8g"
 # Official leaderboard limits (v1 kept them only in the experiment YAMLs).
-# eval_nethack.py plays 20 games (10 seeds x 2 repeats) one after another, each in a subprocess
+# eval_nethack.py plays 20 games (core seeds 1729-1748) one after another, each in a subprocess
 # under a 120 s wall-clock timeout and at most 5000 steps. Games are seeded and NetHack's clock is
 # pinned (see NOTES.md).
 
