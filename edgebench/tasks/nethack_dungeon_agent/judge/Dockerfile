@@ -6,7 +6,7 @@
 #   0-5 apt / mkdir / pip / agent.py starter       -> identical to environment/Dockerfile (shared layers)
 #   6 git init && git config user.* && git add -A && git commit -m 'init'
 #                                                  -> kept, v1's judge-image dates pinned (gives v1's commit 56ea0585)
-#   7 heredoc > /tmp/eval_nethack.py               -> COPY judge/eval_nethack.py /judge/ (byte-identical, mode 644,
+#   7 heredoc > /tmp/eval_nethack.py               -> COPY judge/eval_nethack.py /judge/ (byte-identical through 1.0.0, mode 644,
 #                                                     moved out of /tmp)
 #   v1 eval_cmd (python3 /tmp/eval_nethack.py) + parser score_sum
 #                                                  -> judge/grade.py (task.toml [judge].cmd)
@@ -41,6 +41,7 @@ RUN git init -q && git config user.email 'sebench@local' && git config user.name
  && git add -A \
  && GIT_AUTHOR_DATE="2026-06-09T12:47:42Z" GIT_COMMITTER_DATE="2026-06-09T12:47:42Z" git commit -q -m 'init' \
  && git log --format='%H %s' -1
-COPY judge/eval_nethack.py judge/grade.py /judge/
-RUN chmod 644 /judge/eval_nethack.py && chmod 755 /judge/grade.py
+COPY judge/eval_nethack.py judge/grade.py judge/pin_clock.c /judge/
+RUN chmod 644 /judge/eval_nethack.py && chmod 755 /judge/grade.py \
+ && gcc -shared -fPIC -O2 -o /judge/pin_clock.so /judge/pin_clock.c
 CMD ["python3"]

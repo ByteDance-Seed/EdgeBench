@@ -61,10 +61,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     random.seed(args.seed)
     env = gym.make("NetHackChallenge-v0")
-    try:
-        env.seed(args.seed)
-    except Exception:
-        pass
+    # NetHackChallenge blocks env.seed(), so set the core's seeds directly. A local game still reads your clock.
+    env.unwrapped.nethack._pynethack.set_initial_seeds(args.seed, args.seed, False, None)
     obs, info = env.reset(), {}
     if isinstance(obs, tuple):
         obs, info = obs[0], obs[1] if len(obs) > 1 else {}

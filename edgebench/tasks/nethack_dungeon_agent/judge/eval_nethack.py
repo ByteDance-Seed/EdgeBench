@@ -68,10 +68,9 @@ def get_score_from_obs(obs):
 
 
 def reset_env(env, seed):
-    try:
-        env.seed(seed)
-    except Exception:
-        pass
+    # NetHackChallenge's seed() and nethack.set_initial_seeds() raise by design, so set the core's seeds directly.
+    seed_value = EVAL_SEED_BASE + int(seed)
+    env.unwrapped.nethack._pynethack.set_initial_seeds(seed_value, seed_value, False, None)
     reset_result = env.reset()
     if isinstance(reset_result, tuple):
         return reset_result[0], reset_result[1] if len(reset_result) > 1 else {}
@@ -148,8 +147,10 @@ def run_game_child(seed):
 
 def run_seed_subprocess(seed):
     cmd = [sys.executable, __file__, "--run-seed", str(seed)]
+    env = dict(os.environ, PYTHONHASHSEED=str(EVAL_SEED_BASE + int(seed)), TZ="UTC")
+    env["LD_PRELOAD"] = ":".join(filter(None, ["/judge/pin_clock.so", os.environ.get("LD_PRELOAD")]))
     try:
-        r = subprocess.run(cmd, cwd=WORK_DIR, capture_output=True, text=True, timeout=GAME_TIMEOUT)
+        r = subprocess.run(cmd, cwd=WORK_DIR, env=env, capture_output=True, text=True, timeout=GAME_TIMEOUT)
     except subprocess.TimeoutExpired:
         return seed, "TLE", 0
     if r.returncode != 0:
@@ -194,7 +195,8 @@ def main():
     results = []
     for seed in range(N_SEEDS):
         for repeat in range(REPEATS_PER_SEED):
-            _, status, score = run_seed_subprocess(seed)
+            # Each repeat is its own game, so a grade samples N_SEEDS * REPEATS_PER_SEED games.
+            _, status, score = run_seed_subprocess(seed * REPEATS_PER_SEED + repeat)
             results.append((seed, repeat, status, score))
 
     ok = 0

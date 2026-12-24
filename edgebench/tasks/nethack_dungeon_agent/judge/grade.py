@@ -5,7 +5,7 @@ Reproduces v1 exactly:
   v1 eval_cmd : python3 /tmp/eval_nethack.py   (run with workdir = /home/nethack_agent)
   v1 parser   : score_sum  (sforge/harness/log_parsers/score_sum.py)
   v1 score    : first `TOTAL_SCORE <n>` in the eval output (sforge/harness/grading.py:extract_score)
-/judge/eval_nethack.py is byte-identical to the v1 /tmp/eval_nethack.py.
+/judge/eval_nethack.py was byte-identical to the v1 /tmp/eval_nethack.py through 1.0.0.
 This wrapper only runs it and translates its stdout into /opt/sforge/result.json.
 stdout = logs only.
 """

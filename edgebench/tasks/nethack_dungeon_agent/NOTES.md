@@ -1,7 +1,7 @@
 # nethack_dungeon_agent
 
 The agent writes `agent.py` exporting `get_action(obs, info, step) -> int`. The judge plays 20
-NetHack games (`NetHackChallenge-v0` from `nle==1.2.0`; "10 seeds × 2 repeats"), each in its own
+NetHack games (`NetHackChallenge-v0` from `nle==1.2.0`; core seeds 1729-1748), each in its own
 subprocess, at most 5000 steps and 120 s wall clock per game. A game's score is the highest
 in-game score seen during the episode; games with score 0, a crash or a timeout count 0. Raw score
 = the mean over the 20 games (maximize). The rescale is the v1 one (`linear` 0..1000 -> 0..100).
@@ -10,13 +10,13 @@ in-game score seen during the episode; games with score 0, a crash or a timeout 
 
 - No upstream repository: v1 built every task file from inline scripts in its build recipe.
 - `environment/workspace/agent.py` (random-walk starter) and `judge/eval_nethack.py`:
-  byte-identical to v1's inline scripts and to the published v1 images. `judge/grade.py` is new and
+  byte-identical to v1's inline scripts and to the published v1 images through 1.0.0. `judge/grade.py` is new and
   writes `result.json` with v1's scoring.
 - `environment/requirements.lock`: nle 1.2.0 (manylinux wheel), numpy, gymnasium and their
   dependencies, plus setuptools 69.5.1, at v1's versions, hash-pinned from PyPI; every installed file
   is byte-identical to v1's. NLE's build tools (cmake, bison, flex, ninja) from the base's Debian
   snapshot at v1's versions.
-- `instruction.md`: v1's prompt, verbatim. Base: `bases/python310`.
+- `instruction.md`: v1's prompt, verbatim through 1.0.0. Base: `bases/python310`.
 
 ## Deviations from v1
 
@@ -31,7 +31,7 @@ in-game score seen during the episode; games with score 0, a crash or a timeout 
 
 ## Regression summary
 
-The games cannot be seeded (Known issue 1), so scores vary run to run on both images. Old
+In 1.0.0 the games could not be seeded, so scores vary run to run on both images. Old
 (published v1 judge) and new judge, same host, interleaved, three runs each. Raw score: mean
 (range).
 
@@ -49,16 +49,28 @@ Every mean difference is smaller than the run-to-run range on one side, with mix
 equivalence check is separate: with seeds forced by a test script, the published and new judge
 images play bit-identical games (15 of 15 trajectories), and the NLE runtime is byte-identical.
 
+## Changes
+
+### 1.1.0
+
+The eval's `env.seed()` call raised, by design of `NetHackChallenge`, and the error was swallowed,
+so every game was random; NetHack also changes gameplay with the date. The judge now gives
+each of the 20 games its own core seed (1729-1748), sets `PYTHONHASHSEED` for each game and preloads
+`judge/pin_clock.so`, so NetHack's `time()` returns 2026-11-03 12:00 UTC (no new or full moon, no
+Friday the 13th, no night). For the agent, `time.ctime()`, `time.localtime()` and `time.gmtime()`
+with no argument freeze too; `time.time()` and `time.monotonic()` still advance. The starter and
+the instruction's skeleton seed the core the same way.
+
+Old scores cannot be converted: regrade. One bot scored 7.105–13.825 over three runs of the old
+judge and 14.780 on every run of the new one.
+Agents that use external randomness or timing can still vary, as can games that hit the timeout.
+The core seeding API is private, so an NLE upgrade needs a repeatability check. Source, Deviations
+and Regression summary describe 1.0.0. Issue: https://github.com/ByteDance-Seed/EdgeBench/issues/74
+
 ## Known issues
 
-Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
+Kept as in v1. Fixing any of them changes scores and bumps `version`.
 
-1. **The games are not seeded, so the score is a random 20-game sample.** The eval's seeding call
-   silently fails, so every game is a fresh random dungeon and character; the same submission moves
-   by tens to hundreds of raw points between runs. The instruction's skeleton has the same no-op, so
-   agents cannot reproduce a game locally either.
-2. **NetHack reads the wall clock.** Moon phase, Friday the 13th and night time change Luck and some
-   events, so the expected score also depends on when the judge runs.
 3. **The submission can forge game results.** Each game's subprocess reports its result as a line
    on standard output and the parent takes the last one; agent code can write such a line itself
    and score 100/100 with a no-op agent.

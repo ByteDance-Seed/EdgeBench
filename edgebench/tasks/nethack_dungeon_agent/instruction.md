@@ -138,10 +138,8 @@ if __name__ == "__main__":
     parser.add_argument("--max-steps", type=int, default=5000)
     args = parser.parse_args()
     env = gym.make("NetHackChallenge-v0")
-    try:
-        env.seed(args.seed)
-    except Exception:
-        pass
+    # NetHackChallenge blocks env.seed(), so set the core's seeds directly. A local game still reads your clock.
+    env.unwrapped.nethack._pynethack.set_initial_seeds(args.seed, args.seed, False, None)
     obs, info = env.reset(), {}
     if isinstance(obs, tuple):
         obs, info = obs[0], obs[1] if len(obs) > 1 else {}
@@ -163,6 +161,8 @@ if __name__ == "__main__":
 ## Evaluation
 
 Your agent is evaluated by running it over multiple NetHack games under the official judge. Focus on legitimate gameplay; do not tamper with the runtime, evaluation files, or external state.
+
+The judge seeds each game. In a game's process the C library's `time()` returns one fixed moment, so `time.ctime()`, `time.localtime()` and `time.gmtime()` with no argument do not advance; use `time.monotonic()` or `time.time()` for timing.
 
 ---
 
