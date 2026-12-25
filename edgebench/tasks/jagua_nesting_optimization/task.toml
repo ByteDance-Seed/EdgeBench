@@ -4,7 +4,7 @@ name = "Jagua Nesting Optimization"
 category = "Combinatorial Optimization"
 language = "Rust"
 description = "Improve a Rust-based 2D irregular bin packing optimizer for non-convex polygonal pieces. Solution geometry is independently verified; improvements below a minimum threshold receive no credit."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

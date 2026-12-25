@@ -47,6 +47,12 @@ timeouts depending on host load, on both images. Historical 3 uses unseeded rand
 extra pairs of runs, both images give overlapping ranges with means 0.05 M apart. The other
 time-limited searches differ by under 1 point on 0..100.
 
+## Changes
+
+### 1.0.1
+
+Remove the v1 harness-specific `~100` submission limit and multi-submission phrasing from `environment/workspace/README.md`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
@@ -67,4 +73,4 @@ Kept as in v1, so scores stay comparable. Fixing any of them changes scores and 
    tester (the cross-task issue in `tasks/SCHEMA.md`); issue 1 is the cheap version.
 6. **Failed cases are silent zeros;** the submission stays valid.
 7. **Wording.** The README says "exactly T lines", but the tester accepts extra lines, blank lines
-   and comments. "Limited remote submissions" describes the v1 harness's submit loop.
+   and comments.

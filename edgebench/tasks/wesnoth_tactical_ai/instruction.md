@@ -96,7 +96,6 @@ wesnoth --nogui --multiplayer --nosound \
 - Do NOT delete `.config/` or `.cache/` directories — the evaluation system handles add-ons installation automatically
 - Your AI plays as side 1
 - Run your AI locally to verify it loads before finishing
-- Submit for evaluation
 
 ## Strategy Hints
 - The default AI is decent at combat but poor at strategic recruit selection and village capture timing.

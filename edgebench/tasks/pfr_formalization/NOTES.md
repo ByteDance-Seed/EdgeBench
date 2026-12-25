@@ -48,6 +48,10 @@ Scores and `eval_lean` summaries match exactly and equal the historical v1 score
 
 ## Changes
 
+### 1.1.1
+
+Replace multi-round submission wording (`accumulate scores each round. Before you submit`) in `instruction.md` with framework-agnostic phrasing (SForge injects iterative submission instructions at runtime). The work and judge images are unchanged (same tags), so grading is unchanged.
+
 ### 1.1.0
 
 Five statements in `PFR/WeakPFR.lean` (`torsion_free_doubling`, `torsion_dist_shrinking`,

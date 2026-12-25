@@ -4,7 +4,7 @@ name = "Triangulation Coloring Optimization"
 category = "Combinatorial Optimization"
 language = "Python"
 description = "Minimize a cost function over a triangulation by jointly recoloring vertices and flipping edges, where the dominant term is a quadratic penalty on monochromatic (``ugly'') triangles."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

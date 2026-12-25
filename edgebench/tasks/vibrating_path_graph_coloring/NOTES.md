@@ -44,6 +44,10 @@ load-sensitive, but old and new run side by side agree within 6%.
 
 ## Changes
 
+### 1.1.1
+
+Remove the v1 harness-specific `(limited submissions)` wording from `environment/workspace/README.md`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Updates Known issue 8 accordingly.
+
 ### 1.1.0
 
 The judge ran 8 cases at once within the official 4 CPUs, so a case got about 15 s of CPU within its
@@ -77,5 +81,4 @@ Not fixed. Fixing any of them changes scores and bumps `version`.
    it as the tester source.
 7. **The submission can tamper with grading.** `solution.py` runs as root next to the grader (the
    cross-task issue in `tasks/SCHEMA.md`). (Not tested.)
-8. **Stale or unenforced README rules.** "Limited remote submissions" is a v1 harness policy, and
-   the 1 GB memory limit is not enforced.
+8. **Unenforced README memory limit.** The 1 GB memory limit in the README is not enforced.

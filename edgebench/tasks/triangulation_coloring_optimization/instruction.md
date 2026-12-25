@@ -25,8 +25,6 @@ python3 solution.py < sample_data/0000.txt > output.txt
 
 Also try `sample_data/0001.txt` and `sample_data/0002.txt`.
 
-When `./eval_sample_data.sh` improves, **submit** for all 10 hidden judge cases.
-
 ---
 
 ## Strategy (algorithm exploration)
@@ -35,8 +33,7 @@ Focus on improving **`solution.py`** using `sample_data/` for feedback:
 
 1. **Joint optimization** — recolor and flip interact; optimize them together, not in tiny fixed phases.
 2. **U² dominates** on hard cases — reducing ugly triangles by even a few often beats tweaking C/F.
-3. **Iterate**: change algorithm → `./eval_sample_data.sh` → submit when promising.
-4. Do **not** loop local tests endlessly; move to submit after a few sample checks.
+3. **Iterate**: refine the algorithm and re-evaluate with `./eval_sample_data.sh`.
 
 ---
 

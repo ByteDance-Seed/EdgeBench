@@ -48,6 +48,11 @@ bases/<name>/Dockerfile  # shared base images (toolchains), referenced by tasks
    published v1 behaviour, bugs included; suspected bugs are recorded in `NOTES.md` under
    "Known issues". A fix is a pull request that bumps `version` and shows old vs new judge on
    the same submissions (see CONTRIBUTING.md).
+6. **Harness-agnostic task definitions.** `instruction.md` and workspace docs under
+   `environment/` define the problem, deliverables, local tools, and judge scoring rules — not
+   harness mechanics. Submission commands (e.g. `sebench-submit`, `sforge-submit`), multi-round
+   submission budgets or feedback loops, and harness timer daemons (e.g. `.timer/`) belong to
+   the evaluation harness, which injects its own protocol at run time.
 
 ## task.toml metadata
 

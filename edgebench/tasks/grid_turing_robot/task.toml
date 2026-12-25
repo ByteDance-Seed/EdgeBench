@@ -4,7 +4,7 @@ name = "Grid Turing Robot"
 category = "Combinatorial Optimization"
 language = "Python"
 description = "Design transition rules and initial coloring for a Turing-like robot on a colored grid to maximize the number of distinct cells visited while minimizing the rule set size."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

@@ -4,7 +4,7 @@ name = "Ad Placement Optimization"
 category = "Combinatorial Optimization"
 language = "C++"
 description = "Partition a large integer grid into non-overlapping rectangles, each containing a designated anchor point, maximizing total satisfaction from how closely each rectangle's area matches its target."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

@@ -111,11 +111,11 @@ Use `./tools/bin/gen <seed>` with any seed you choose in the range **0..10000** 
 
 **Score with `./tools/bin/tester` only** — `src/verifier.py` is loaded by the tester; do not run it directly. See `tools/README.md`.
 
-### Remote Evaluation (limited submissions)
+### Remote Evaluation
 
-The final score is determined by remote evaluation on 50 fixed test cases that you cannot view directly. Each submission returns per-case scores and a total score.
+The final score is determined by remote evaluation on 50 fixed test cases that you cannot view directly.
 
-**Remote evaluation has a submission limit (~100 times).** Use local testing to debug and optimize, and use remote evaluation to validate your final solution.
+Use local testing to debug and optimize your solution.
 
 **Final score = sum of scores on all 50 test cases.** Lower is better.
 

@@ -4,7 +4,7 @@ name = "Sphere Eversion Formalization"
 category = "Formal Math & Theorem Proving"
 language = "Lean 4"
 description = "Complete proof obligations in a Lean 4 formalization of sphere eversion, spanning smooth immersions, jet bundles, ample differential relations, and convex integration."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

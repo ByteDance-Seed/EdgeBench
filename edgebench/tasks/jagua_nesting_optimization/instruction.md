@@ -12,4 +12,3 @@ Read `SEBENCH_TASK.md`, inspect the real `jagua-rs` / `lbf` codebase, and improv
 - Keep outputs geometrically valid; the judge independently checks all placements.
 - Do not depend on GPU, network access, external services, or manual intervention.
 - Prefer robust deterministic improvements over overfitting public `assets/`.
-- Submit after meaningful changes so you can use iterative feedback.

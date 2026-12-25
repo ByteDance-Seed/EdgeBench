@@ -4,7 +4,7 @@ name = "Integer Compression Codec"
 category = "Systems & Software Engineering"
 language = "C++"
 description = "Improve a C++ integer compression codec for better compression ratio and decode throughput on uint32 datasets via techniques such as delta encoding, bit-packing, and SIMD vectorization. Exact round-trip correctness is mandatory."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

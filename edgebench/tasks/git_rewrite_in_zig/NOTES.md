@@ -51,12 +51,19 @@ Five of six submissions give the same score on every run of both images. Histori
 comes entirely from one flaky test script and takes the same set of values on both images. Two
 historical submissions score one test more than in v1 on both images, a host difference.
 
+## Changes
+
+### 1.0.1
+
+Remove the Harbor/SE-Bench `.timer/` daemon section and standalone `/app/git-src/` path note from `environment/workspace/instruction.md`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
 
-1. **Two different prompts.** Besides `instruction.md`, the workspace has the FrontierSWE
-   instruction, which describes a timer daemon and image paths that do not exist here.
+1. **Two different prompts.** Besides `instruction.md`, the workspace keeps a separate FrontierSWE
+   instruction copy (the Harbor/SE-Bench `.timer/` daemon block and `/app/git-src/` path note
+   were removed in 1.0.1).
 2. **Host-dependent score.** The test suite runs with `nproc`-way parallelism, each script under a
    120 s timeout, with no CPU limit; on a busy or small host slow scripts can lose their remaining
    tests.

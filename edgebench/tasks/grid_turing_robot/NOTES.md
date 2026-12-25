@@ -43,6 +43,12 @@ each. Raw score; 0..100 in brackets.
 Deterministic submissions match exactly, and summaries are identical on every run. The two
 time-budgeted searches differ by no more than the old judge's own spread (about 0.1 points).
 
+## Changes
+
+### 1.0.1
+
+Remove the v1 harness-specific `~100` submission limit and multi-submission phrasing from `environment/workspace/README.md`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Removes resolved Known issue 9. Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
@@ -64,4 +70,3 @@ Kept as in v1, so scores stay comparable. Fixing any of them changes scores and 
 8. **The `task.toml` description is inaccurate.** It (from v1's task list) describes maximizing
    distinct visited cells; the objective is to visit the K destinations in order while minimizing
    colors plus states.
-9. The README's "~100 remote submissions" describes the v1 harness's submit loop.

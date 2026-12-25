@@ -45,6 +45,12 @@ grading is deterministic. Raw score; 0..100 = 100 x raw.
 
 Raw scores are bit-identical, summaries match, and they equal the historical v1 scores.
 
+## Changes
+
+### 1.0.1
+
+Replace multi-round submission wording (`accumulate scores each round. Before you submit`) in `instruction.md` with framework-agnostic phrasing (SForge injects iterative submission instructions at runtime). The work and judge images are unchanged (same tags), so grading is unchanged.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.

@@ -4,7 +4,7 @@ name = "Flt Regular Formalization"
 category = "Formal Math & Theorem Proving"
 language = "Lean 4"
 description = "Resolve proof obligations in a Lean 4 formalization of Fermat's Last Theorem for regular primes via Kummer's cyclotomic theory. Top-level results earn no credit unless foundational prerequisites are also fully proved."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

@@ -4,7 +4,7 @@ name = "Ordinal Notation Well Foundedness"
 category = "Formal Math & Theorem Proving"
 language = "Coq"
 description = "Construct well-foundedness proofs for ordinal notation systems in Coq, involving Cantor Normal Form and ordinal arithmetic."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

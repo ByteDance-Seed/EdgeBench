@@ -4,7 +4,7 @@
 
 Your task is to train and submit a bipedal walking policy that walks as far and as fast as possible. You are given a **deliberately weak baseline** PPO implementation and must improve it to produce the strongest `submission/policy.pth` checkpoint within the allotted agent time.
 
-**Agent time limit:** 2 hours wall-clock  
+**Agent time limit:** configured by the evaluation harness  
 **CPU resources:** 142 cores available (Intel Xeon, no GPU)  
 **Goal:** Use `submission/train.py` or your own training code to create `submission/policy.pth`; the judge evaluates the submitted checkpoint only.
 
@@ -150,18 +150,18 @@ PYTHON = "python"
 - **No pre-trained weights**: Do not download or use pre-trained policies from the internet
 - **No RL libraries**: Do not use stable-baselines3, RLlib, or similar — implement RL yourself
 - **Must submit checkpoint**: `submission/policy.pth` is included in the submitted archive and is required for scoring.
-- **Judge does not train**: trusted evaluation only loads `submission/policy.pth` and runs policy rollouts. Any training must happen before you call `sebench-submit`.
+- **Judge does not train**: trusted evaluation only loads `submission/policy.pth` and runs policy rollouts. All training must complete and write `submission/policy.pth` before finishing.
 - **Must terminate local training**: training scripts should respect your remaining agent time (use `signal.SIGALRM` or time checks)
 
 ## Tips
 
-- Do not start with a long 2-hour training run. First run quick smoke tests and short training loops; keep early iterations under 10 minutes so you can inspect failures, fix checkpoint loading, and submit frequently.
-- Use the available 2-hour agent window for active improvement. Do not stop after the first loadable checkpoint; after each trusted result, continue tuning training code, training time, architecture, normalization, and curriculum until you are close to the time limit.
-- A good cadence is: smoke test and first checkpoint quickly, submit within the first 30 minutes, then run longer training/tuning cycles and submit stronger checkpoints periodically. Make a final submission near the end.
+- Do not start with a long training run. First run quick smoke tests and short training loops; keep early iterations under 10 minutes so you can inspect failures and verify checkpoint saving/loading locally.
+- Use your available agent time for active improvement. Do not stop after the first loadable checkpoint; continue tuning training code, training time, architecture, normalization, and curriculum with local validation until you have your strongest checkpoint.
+- A good cadence is: smoke test and first checkpoint quickly, then run longer training/tuning cycles while validating locally, leaving your best final `submission/policy.pth` in place before finishing.
 - Do not idle or sleep just to consume wall-clock time; spend the time on training, evaluation, debugging, and checkpoint improvement.
 - Use `time.time()` to track elapsed time and stop training gracefully before your chosen local training budget.
 - Print progress periodically: `Step X: avg_reward=Y.YY` helps debugging
 - Test your script with a 2-minute limit before spending a longer run.
-- After `submission/policy.pth` exists, run `sebench-submit --details` to verify that the judge can load and evaluate it.
+- After `submission/policy.pth` exists, verify locally that your policy loads cleanly and produces finite actions on CPU.
 - The evaluator uses deterministic actions (mean of policy distribution), so ensure your policy's deterministic mode is good
 - For BipedalWalkerHardcore, a negative mean reward is common even for decent policies — the scoring formula accounts for this (minimum -100)

@@ -4,7 +4,7 @@ name = "Molecular Self Assembly"
 category = "Combinatorial Optimization"
 language = "Python"
 description = "Schedule bonding operations over discrete time steps to assemble atoms into a specified number of connected molecules, respecting spatial proximity and temporal ordering constraints."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

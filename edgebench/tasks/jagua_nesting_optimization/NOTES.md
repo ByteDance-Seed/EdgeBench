@@ -53,6 +53,12 @@ within 0.5 in the low-load rounds; the larger gaps under load come from the runt
 from wall-clock-budgeted searches, and are no bigger than the old judge's own spread. One
 historical compile error in v1 is not reproduced by either image (the submission builds fine).
 
+## Changes
+
+### 1.0.1
+
+Remove harness-specific iterative submission bullet from `instruction.md` (SForge injects `sforge-submit` instructions at runtime). The work and judge images are unchanged (same tags), so grading is unchanged.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.

@@ -4,7 +4,7 @@ name = "Apple Incremental Game"
 category = "Combinatorial Optimization"
 language = "Python"
 description = "Decide each turn whether to invest in machines or collect output in an incremental production game, balancing short-term gains against long-horizon compounding."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

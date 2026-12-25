@@ -44,6 +44,12 @@ Deterministic rows match exactly, including summaries. Historical 2 has no time 
 lost a case to a timeout on the old judge under heavy load. For the time-limited searches, old and
 new differ by less than the old judge's own spread (about 0.1 points).
 
+## Changes
+
+### 1.0.1
+
+Remove the v1 harness-specific `(limited submissions)` wording from `environment/workspace/README.md`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Removes resolved Known issue 6. Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
@@ -60,4 +66,3 @@ Kept as in v1, so scores stay comparable. Fixing any of them changes scores and 
    tester, while other cases write their outputs to predictable paths (the cross-task issue in
    `tasks/SCHEMA.md`). (Not tested.)
 5. **Failed cases are silent zeros.** A submission that times out on some cases still ranks.
-6. The README's "limited remote submissions" describes the v1 harness's submit loop.

@@ -79,7 +79,7 @@ A valid baseline `solution.cpp` already exists. Improve it.
 - Reduce transmission cost by moving wires near city clusters.
 - Carefully choose which wires become positive/negative vs neutral.
 - Read `README.md` and `tools/README.md` for full problem details.
-- Iterate: test locally with `gen` + `tester`, then submit.
+- Iterate locally with `gen` + `tester` and leave your best `solution.cpp` in place before finishing.
 
 ## Rules
 
