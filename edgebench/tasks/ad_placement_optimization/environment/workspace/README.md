@@ -94,16 +94,16 @@ cp /tmp/ad_cases/0000.txt input.txt
 `seq 0 9 > /tmp/seeds.txt` then run `./tools/bin/gen /tmp/seeds.txt -d /tmp/ad_cases`
 to generate 10 local test cases. See `tools/README.md` for details.
 
-### Remote Judging (limited attempts)
+### Remote Judging
 
 Final scoring is done through the remote judging system. It holds 50 fixed public test cases that you cannot view directly.
 
-After each submission, the system returns:
+Evaluation reports:
 - Run status for each case (passed / compile error / runtime error / timeout / invalid output)
 - Score for each case
 - Total score across all 50 cases
 
-**Remote judging has a limited number of attempts** (~100). Use local testing for debugging and reserve remote judging for validating your final solution.
+Use local testing for debugging and optimization.
 
 **Final score = sum of scores across all 50 public test cases.**
 
@@ -123,7 +123,7 @@ This is an NP-hard rectangle placement optimization problem. Some potentially us
 - Local search / simulated annealing: neighborhood search from a feasible solution
 - Divide and conquer: recursively partition the space and place within sub-regions
 - Pay attention to the hard constraint that rectangles must not overlap
-- Make extensive use of local tools for testing; submit to remote judging only after finding a robust strategy
+- Make extensive use of local tools for testing
 
 ## Directory Structure
 

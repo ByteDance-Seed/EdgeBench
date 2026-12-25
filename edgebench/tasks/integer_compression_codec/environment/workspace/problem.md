@@ -16,4 +16,4 @@ Hard constraints: (1) If decode(encode(X)) != X for any dataset, S_i = 0; (2) If
 
 Resource limits: Remote evaluation uses a 4 vCPU / 8 GB / 20 GB disk Docker container; g++ 12.2 -std=c++17 -O3 -march=x86-64-v3 (AVX2 available, AVX-512 unavailable, to avoid score variance from hardware differences).
 
-Evaluation method: Remote evaluation, each contestant is allowed up to 100 submissions, each submission's score is the weighted composite score across 8 datasets, and the final score is the maximum across all submissions. Each submission returns per-dataset details (encoded_bytes, encode_ms, decode_ms, roundtrip_ok, S_i) to help contestants identify bottlenecks.
+Evaluation method: Remote evaluation scores the submitted library by the weighted composite score across the 8 datasets, checking roundtrip correctness, compressed size, and encode/decode latency on each dataset.

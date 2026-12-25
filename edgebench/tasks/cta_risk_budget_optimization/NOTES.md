@@ -50,6 +50,12 @@ each. Raw score (no rescale).
 
 Every scored row is valid and matches exactly with zero spread.
 
+## Changes
+
+### 1.0.1
+
+Remove harness-specific multi-submission wording from `instruction.md` and `environment/workspace/task_instruction.md` (SForge injects `sforge-submit` guidance at runtime). Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.

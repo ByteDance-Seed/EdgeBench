@@ -49,6 +49,12 @@ Deterministic rows and every case that finishes in time match exactly. Historica
 under host load, on both judges alike. The compiled solution and runtime libraries are
 byte-identical in both images.
 
+## Changes
+
+### 1.0.1
+
+Replace harness-specific submission wording in `instruction.md` with harness-agnostic completion guidance. Both work and judge images are unchanged (same tags), so grading is unchanged. Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.

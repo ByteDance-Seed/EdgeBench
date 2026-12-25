@@ -44,4 +44,3 @@ coqc task1.v
 
 For a stronger local sanity check, create a temporary file that imports your task and runs `Print Assumptions` on the exported lemma, then remove the temporary file before submission.
 
-Run `sebench-submit` for weighted feedback from the judge, and `sebench-submit --details` for per-target diagnostics.

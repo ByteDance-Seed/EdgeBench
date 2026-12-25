@@ -4,7 +4,7 @@ name = "New Foundations Consistency"
 category = "Formal Math & Theorem Proving"
 language = "Lean 4"
 description = "Complete proof obligations in the ConNF Lean 4 project formalizing the consistency of Quine's New Foundations, involving permutation models and tangled type theory."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

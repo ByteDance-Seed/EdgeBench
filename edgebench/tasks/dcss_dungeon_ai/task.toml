@@ -4,7 +4,7 @@ name = "Dcss Dungeon Ai"
 category = "Interactive Games & Simulators"
 language = "Python"
 description = "Write a Lua bot for Dungeon Crawl Stone Soup that autonomously explores, fights, and descends dungeon levels as a Minotaur Berserker under a wall-clock time budget. Scored by mean in-game score across multiple runs."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

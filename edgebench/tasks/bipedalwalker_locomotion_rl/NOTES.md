@@ -48,6 +48,12 @@ each. Raw score (= 0..100).
 Every row matches exactly on every run, and also matches the historical v1 scores. Per-episode
 rewards of 5 historical policies x 20 episodes are bit-identical between the old and new judge.
 
+## Changes
+
+### 1.0.1
+
+Remove legacy `sebench-submit` commands, fixed 2-hour wall-clock limit references, and harness-specific iterative submission wording from `instruction.md` and `environment/workspace/{README.md,task_prompt.md,submission/train.py}`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Removes resolved Known issue 7 (stale harness wording). Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
@@ -66,7 +72,5 @@ Kept as in v1, so scores stay comparable. Fixing any of them changes scores and 
 6. **Wall-clock timeouts.** Each environment's evaluation is killed after 300 s and then counts as
    reward −200, so a very slow policy can lose score depending on the host. No historical
    submission came close.
-7. **Stale harness wording.** The workspace README, task prompt and `train.py` tell the agent to
-   run `sebench-submit`, a v1 harness command.
-8. `envs/locomotion_env.py` and `baseline/` are not used by the judge, which evaluates on stock
+7. `envs/locomotion_env.py` and `baseline/` are not used by the judge, which evaluates on stock
    gymnasium environments.

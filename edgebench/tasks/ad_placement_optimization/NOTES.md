@@ -53,6 +53,12 @@ differ by less than the old judge's own run-to-run spread (up to 0.7 points). An
 second review re-judged four more historical submissions and nine adversarial ones with the
 same result.
 
+## Changes
+
+### 1.0.1
+
+Remove the v1 harness-specific `~100` attempt limit and multi-submission phrasing from `environment/workspace/README.md`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Removes resolved Known issue 5 (stale harness wording). Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
@@ -66,8 +72,6 @@ Kept as in v1, so scores stay comparable. Fixing any of them changes scores and 
    use every host core.
 4. **The file name is implicit.** The prompt asks for "a single C++ file" without naming it; only
    `solution.cpp` is submitted, so any other name scores 0 as a compile error.
-5. **Stale harness wording.** The README's "~100 remote judging attempts" describes a v1 harness
-   policy that this task does not enforce.
-6. **The submission can tamper with grading.** Submitted code runs as root next to the grader and
+5. **The submission can tamper with grading.** Submitted code runs as root next to the grader and
    can alter its intermediate and final results. This is the cross-task issue in `tasks/SCHEMA.md`;
    the fix is to run the submission as an unprivileged user.

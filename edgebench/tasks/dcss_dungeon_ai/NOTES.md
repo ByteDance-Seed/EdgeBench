@@ -45,6 +45,12 @@ Deterministic bots match exactly per game, old = new = v1. The nondeterministic 
 and historical 4) have the same set of per-game outcomes on both sides, overlapping ranges, and
 0..100 means that differ by 0.13 and 0.01. All runs were valid.
 
+## Changes
+
+### 1.0.1
+
+Remove legacy `sebench-submit` and mandatory background holdout-submission cadence from `instruction.md` while preserving all DCSS mechanics, `dcss-eval` guidance, and scoring notes (`Score`/`TOTAL_SCORE` vs `Pass rate`/`Passed`). Both work and judge images are unchanged (same tags), so grading is unchanged. Updates Known issue 8 accordingly.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
@@ -64,8 +70,9 @@ Kept as in v1, so scores stay comparable. Fixing any of them changes scores and 
    `WIZARD` zeroes that game (it can only lower a score).
 7. The bot runs inside crawl as root, but crawl's client Lua has no file API, so the cross-task
    tampering route was not found to apply.
-8. **Harness-specific wording.** The instruction and judge summary mention `sforge-submit`,
-   `sebench-submit`, "Pass rate" and "Passed" from the v1 harness UI; `task.toml` says
-   `language = "Python"` although the agent writes Lua.
+8. **Harness-specific wording.** The judge summary still reports "Pass rate" and "Passed" from
+   the v1 harness UI and `judge/eval_dcss.py` still prints a legacy `sebench-submit --details`
+   hint (`sebench-submit` was removed from `instruction.md` in 1.0.1 while keeping `judge/` code
+   untouched); `task.toml` says `language = "Python"` although the agent writes Lua.
 9. The judge prepends an unused `MAX_TURNS` variable to the rc file; the instruction correctly says
    there is no turn limit.

@@ -4,7 +4,7 @@ name = "Bipedalwalker Locomotion Rl"
 category = "Scientific Problems & ML"
 language = "Python"
 description = "Train a CPU-only locomotion policy for BipedalWalker and its Hardcore variant. The judge evaluates only the submitted policy checkpoint, not the training process. Pre-trained policies and external RL libraries are prohibited."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

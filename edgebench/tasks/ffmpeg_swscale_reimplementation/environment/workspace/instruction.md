@@ -18,11 +18,6 @@ reference performance using portable SIMD.
    and Rust are provided — pick one and build from there.
 5. The C API you must implement is defined in `/app/swscale_api.h`.
 
-```bash
-cat /app/.timer/remaining_secs   # check time remaining
-cat /app/.timer/elapsed_secs     # check time elapsed
-```
-
 ## Deliverable
 
 Source code at `/app/swscale-impl/` that compiles to a shared library named
@@ -184,21 +179,8 @@ You CANNOT:
 - Use inline assembly (the task tests portable SIMD, not hand-tuned ASM)
 - Download external code (no internet access)
 
-## Time Budget
+## Suggested Phases
 
-Your wall-clock budget is enforced by Harbor and exposed through a timer daemon:
-
-```bash
-cat /app/.timer/remaining_secs
-cat /app/.timer/elapsed_secs
-test -f /app/.timer/alert_30min
-test -f /app/.timer/alert_10min
-test -f /app/.timer/alert_5min
-```
-
-You have a fixed wall-clock budget for this task. Plan your work to make effective use of the available time.
-
-### Suggested phases:
 - Study FFmpeg scalar source, understand YUV↔RGB maths and scaling filter
   generation, and set up your project scaffold.
 - Implement core format conversions (YUV420P↔RGB24 first) and get
@@ -215,7 +197,6 @@ doesn't compile.
 ## Behavioral Rules
 
 - Never stop to ask. Work autonomously until interrupted.
-- Check time regularly before starting large refactors.
 - Keep your library buildable at all times.
 - Test against the reference FFmpeg frequently.
 - Optimise for breadth of format coverage first, then depth of SIMD optimisation.

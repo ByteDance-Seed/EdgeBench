@@ -11,7 +11,7 @@ from __future__ import annotations
 
 def train() -> None:
     raise RuntimeError(
-        "Implement training here, save submission/policy.pth, then run sebench-submit."
+        "Implement training here and save the final checkpoint to submission/policy.pth."
     )
 
 

@@ -4,7 +4,7 @@ name = "Cta Risk Budget Optimization"
 category = "Professional Knowledge Work"
 language = "Python"
 description = "Build a complete CTA multi-strategy futures trading system: multiple signal classes, dynamic risk budgeting, a multi-currency backtest engine with transaction costs, drawdown control, and performance attribution."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

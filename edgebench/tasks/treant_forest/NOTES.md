@@ -44,6 +44,10 @@ most 0.05 points on 0..100, within the run-to-run spread of either image.
 
 ## Changes
 
+### 2.0.1
+
+Remove the v1 harness-specific `~100` submission limit and multi-submission phrasing from `environment/workspace/README.md`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Removes resolved Known issue 9.
+
 ### 2.0.0
 
 The tester stopped each replay at `2*N*N` turns, which cut valid paths short and limited every
@@ -75,4 +79,3 @@ Kept as in v1. Fixing any of them changes scores and bumps `version`.
    and the tester (the cross-task issue in `tasks/SCHEMA.md`).
 8. **The `task.toml` description is wrong.** It (from v1's task list) mentions blocking the path,
    which is a wrong answer; the score is the adventurer's turn count.
-9. The README's "~100 remote submissions" is a v1 harness policy, not enforced by the task.

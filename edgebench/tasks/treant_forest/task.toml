@@ -4,7 +4,7 @@ name = "Treant Forest"
 category = "Combinatorial Optimization"
 language = "Python"
 description = "Strategically place obstacles in a grid maze to maximize the shortest-path length between start and goal, or block the path entirely."
-version = "2.0.0"
+version = "2.0.1"
 status = "migrated"
 
 [environment]

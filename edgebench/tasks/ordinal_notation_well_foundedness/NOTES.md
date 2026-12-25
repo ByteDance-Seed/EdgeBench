@@ -44,6 +44,12 @@ each unless noted. Proof checking is deterministic. Raw score; 0..100 in bracket
 
 Per-target pass counts agree on every row and equal the historical v1 scores.
 
+## Changes
+
+### 1.0.1
+
+Remove legacy `sebench-submit` instructions from `environment/workspace/README.md`, update the pinned initial workspace commit assertion in `environment/Dockerfile` (`7d2ae99a`), and replace harness-specific submission wording in `instruction.md`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Removes resolved Known issue 4 (stale harness wording). Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
@@ -57,5 +63,3 @@ Kept as in v1, so scores stay comparable. Fixing any of them changes scores and 
 3. **One broken helper zeroes the whole score.** Every submitted non-target `.v` file is compiled;
    if one never compiles, all 9 targets fail (two of six sampled v1 submissions scored 0 this way).
    The README does not warn about this, and the scratch-file exclusions are case-sensitive.
-4. **Stale harness wording.** The workspace README tells the agent to run `sebench-submit`, a v1
-   harness command.

@@ -61,6 +61,12 @@ Every gate outcome, pass count and summary matches. Speedups are wall-clock rati
 up to ±25% between runs of the old judge alone; the mean difference is under 0.5 points on 0..100
 for every row, well inside that spread.
 
+## Changes
+
+### 1.0.1
+
+Remove the Harbor `.timer/` daemon references from `environment/workspace/instruction.md` and the multi-submission sentence from `instruction.md`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.

@@ -55,6 +55,10 @@ noise.
 
 ## Changes
 
+### 1.2.1
+
+Remove the harness-specific `- Submit for evaluation` bullet from `instruction.md`. Both work and judge images are unchanged (same tags), so grading is unchanged.
+
 ### 1.2.0
 
 Wesnoth's `--rng-seed` only reaches `srand()`,

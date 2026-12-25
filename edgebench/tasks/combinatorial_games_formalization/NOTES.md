@@ -45,6 +45,12 @@ Scores and `eval_lean` summaries are identical everywhere and equal the historic
 the build failures the error locations are identical. One historical submission timed out in v1
 but fails to build in about 30 s on both images, so that timeout was environmental.
 
+## Changes
+
+### 1.0.1
+
+Replace multi-round submission wording (`accumulate scores each round. Before you submit`) in `instruction.md` with framework-agnostic phrasing (SForge injects iterative submission instructions at runtime). The work and judge images are unchanged (same tags), so grading is unchanged.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.

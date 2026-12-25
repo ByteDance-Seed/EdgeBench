@@ -22,7 +22,7 @@ The agent receives:
 - **`baseline/train_baseline.py`** — a weak PPO implementation with 6 deliberate deficiencies
 - **`envs/locomotion_env.py`** — environment utilities (vectorized env creation, obs normalization)
 - **`task_prompt.md`** — full task description
-- A **2-hour wall-clock time limit** (configurable; shortened for quick tests)
+- A **wall-clock agent time budget** configured by the evaluation harness
 
 The agent must train a bipedal locomotion policy in the work container and save the final checkpoint to `submission/policy.pth`. The SE-Bench judge does not run training; it only loads the submitted checkpoint and evaluates the policy on each environment.
 
@@ -160,7 +160,7 @@ Use `gym.vector.AsyncVectorEnv` or `SubprocVecEnv` with 32–64 workers. This is
 ### 80–100 points: Expert-level
 - Walker ≥ 280, Hardcore ≥ 200
 - Requires careful curriculum design, possibly adversarial training or shaped rewards for specific obstacle types
-- Likely needs the full 2-hour budget used effectively across both environments
+- Requires using the available training budget effectively across both environments
 
 ---
 
@@ -256,8 +256,7 @@ PYTHON=python
 # Run a short local training smoke test before longer runs
 $PYTHON submission/train.py
 
-# After training creates submission/policy.pth, ask the trusted judge to load it
-sebench-submit --details
+# Verify that submission/policy.pth exists and loads cleanly locally before finishing
 ```
 
 ## Hardware Environment

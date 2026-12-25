@@ -4,7 +4,7 @@ name = "Carleson Formalization"
 category = "Formal Math & Theorem Proving"
 language = "Lean 4"
 description = "Fill proof obligations in the Lean 4 formalization of Carleson's theorem on pointwise convergence of L^2 Fourier series. Transitive axiom checking ensures no dependence on unproved prerequisites."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

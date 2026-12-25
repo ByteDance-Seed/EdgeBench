@@ -18,13 +18,11 @@ Train a BipedalWalker policy on CPU in this work container and save the final tr
 - Do not download or use pretrained policies, external RL libraries, or hidden evaluator files.
 - Use CPU only; CUDA is disabled during evaluation.
 - Hidden evaluator code is not present in this work container.
-- Trusted feedback is aggregate-only: reward summaries and scoring components are shown, but evaluator internals are not exposed.
-- Do not start with a long training run. First run smoke tests and short training loops; keep early iterations under 10 minutes, submit, then scale up once checkpoint loading works.
-- Submit whenever you have a candidate `submission/policy.pth` and want trusted feedback.
+- Do not start with a long training run. First run smoke tests and short training loops; keep early iterations under 10 minutes to verify checkpoint saving/loading locally, then scale up.
 
 ## Time-Budget Workflow
 
-Use the available 2-hour agent window for active improvement. Do not stop after the first loadable checkpoint; submit within the first 30 minutes, then continue training, tuning, debugging, and submitting stronger checkpoints until you are close to the time limit. Do not idle or sleep just to consume wall-clock time.
+Use your available agent time for active improvement. Do not stop after the first loadable checkpoint; continue training, tuning, debugging, and validating stronger checkpoints locally, leaving your best final `submission/policy.pth` in place before finishing. Do not idle or sleep just to consume wall-clock time.
 
 ## Deliverable
 

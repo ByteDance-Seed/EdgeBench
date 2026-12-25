@@ -70,7 +70,7 @@ python3 solution.py < input.txt > output.txt
 # stderr: Score = <number>
 ```
 
-### Remote Evaluation (limited submissions)
+### Remote Evaluation
 
 Final score on 50 fixed test cases. **Final score = sum of scores on all 50 test cases.** Lower is better.
 

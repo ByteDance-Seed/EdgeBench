@@ -4,7 +4,7 @@ name = "Git Rewrite In Zig"
 category = "Systems & Software Engineering"
 language = "C++"          # v1 tasks.jsonl value, kept verbatim (the agent writes Zig)
 description = "Reimplement git as a drop-in Zig binary producing identical CLI output, exit codes, and repository state as the C reference implementation. The C source is available for reading but cannot be compiled."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

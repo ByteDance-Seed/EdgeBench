@@ -80,7 +80,7 @@ Use `./tools/bin/gen <seed>` with any seed you choose in the range **0..10000** 
 
 **Use `./tools/bin/tester` for official scores** — `src/verifier.py` is reference only. See `tools/README.md`.
 
-### Remote Evaluation (limited submissions)
+### Remote Evaluation
 
 Final score on 50 fixed test cases. **Final score = sum of scores on all 50 test cases.**
 

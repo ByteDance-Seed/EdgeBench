@@ -26,12 +26,12 @@ throughput = best of 5 decodes). Raw score = weighted mean of `S_i` (weights 2, 
 ## Deviations from v1
 
 1. Root only: no `agent` user and no `sudo` (SCHEMA rule 3).
-2. Eight packages of the shared base (ca-certificates, openssl, sed, xz-utils and a few
+1. Eight packages of the shared base (ca-certificates, openssl, sed, xz-utils and a few
    libraries) are at the base's slightly newer versions. None is used by the grader; compiler,
    binutils, libc, libstdc++ and Python are identical.
-3. If the runner is killed before printing its result, v1 recorded an unrankable score; the new
+2. If the runner is killed before printing its result, v1 recorded an unrankable score; the new
    grader returns `valid=false`. Compile errors and denied symbols score `valid=true, 0`, as in v1.
-4. The workspace git commit is identical to v1's (same hash).
+3. The workspace git commit is identical to v1's (same hash).
 
 ## Regression summary
 
@@ -53,25 +53,29 @@ The deterministic part (status and, per dataset, encoded size and round-trip res
 for every submission. Only decode throughput varies, on both sides alike when the host is busy;
 every mean difference (at most 2.4) is smaller than the old judge's own range.
 
+## Changes
+
+### 1.0.1
+
+Decode literal `\n` escapes in `instruction.md` into real newlines, replace the multi-submission bullet, and remove the harness-specific 100-submission/max-across-submissions rule from `environment/workspace/problem.md`. Because `environment/` changed, both work and judge image tags change (per `task_spec.py`), though `judge/` code is unmodified. Removes resolved Known issue 1 (literal `\n` escapes). Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
 
-1. **The instruction contains literal `\n` sequences.** v1's published prompt is one line with
-   backslash-n separators; `instruction.md` reproduces it verbatim.
-2. **Host-dependent score.** Throughput is compared with a fixed baseline measured on other
+1. **Host-dependent score.** Throughput is compared with a fixed baseline measured on other
    hardware (a pinned 4-vCPU machine), and the judge sets no CPU pinning or limit, so scores move
    with host CPU and load. The docs say the starter scores 1.0; it scores about 0.3 here.
-3. **No CPU limit.** Multithreaded decoders profit from all host cores, while the docs describe a
+2. **No CPU limit.** Multithreaded decoders profit from all host cores, while the docs describe a
    4-vCPU evaluator.
-4. **The symbol denylist is easy to bypass.** It rejects only some imported functions, so a
+3. **The symbol denylist is easy to bypass.** It rejects only some imported functions, so a
    decoder could read the original data instead of decoding it. (Found by reading the code; not
    tested.)
-5. **The submission can tamper with grading.** The submitted `Makefile` runs as root in the judge
+4. **The submission can tamper with grading.** The submitted `Makefile` runs as root in the judge
    before the runners are used (the cross-task issue in `tasks/SCHEMA.md`).
-6. **The hidden data is public by design.** The workspace generator reproduces the exact judge
+5. **The hidden data is public by design.** The workspace generator reproduces the exact judge
    datasets. The 8x/40x caps bound what memorization can gain, but an encoder could recognize them.
-7. **The 0..100 scale saturates early.** Raw scores can reach 320 (8 x 40), but the rescale clips
+6. **The 0..100 scale saturates early.** Raw scores can reach 320 (8 x 40), but the rescale clips
    at 100.
-8. Minor doc mismatches: the workspace mentions gcc-12/clang-15 while the images have g++ 11.4,
+7. Minor doc mismatches: the workspace mentions gcc-12/clang-15 while the images have g++ 11.4,
    and "GB/s" is computed with 2^30 bytes.

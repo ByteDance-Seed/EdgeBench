@@ -36,4 +36,4 @@ RUN set -eux; \
     git config user.name 'sebench'; \
     git add -A; \
     GIT_AUTHOR_DATE='1781247143 +0000' GIT_COMMITTER_DATE='1781247143 +0000' git commit -q -m 'init'; \
-    test "$(git rev-parse HEAD)" = c683ad4961c8c2159448558d7aceda57c46aec03
+    test "$(git rev-parse HEAD)" = 7d2ae99a84579fb7345d667d9cdf24976093b7e2

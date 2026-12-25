@@ -4,6 +4,5 @@ First run `cat /home/workspace/task_instruction.md` to read the full task requir
 
 You may freely decide how to work, including whether to make a plan, how many steps to use, and how to organize the deliverables. The only hard requirements are:
 1. The final deliverables must be written to the file paths specified in `task_instruction.md`.
-2. Periodically submit your current progress to obtain scoring feedback.
-3. Continuously improve your deliverables based on the scoring feedback.
-4. It is recommended that you create the deliverable files and write an initial draft skeleton within the first 15 minutes, then continue researching and improving them as you go, rather than waiting until all materials have been analyzed before writing anything.
+2. Continuously validate and improve your deliverables locally as you iterate.
+3. It is recommended that you create the deliverable files and write an initial draft skeleton early, then continue researching, validating, and improving them before finishing.

@@ -4,7 +4,7 @@ name = "Wireless Electricity Layout"
 category = "Combinatorial Optimization"
 language = "C++"
 description = "Translate 2,500 wire segments on a 10,000-city plane so that positive and negative wire networks reach their plates without short circuits, minimizing the squared distances from every city to the nearest positive and negative wire endpoints plus the squared movement cost."
-version = "1.0.0"
+version = "1.0.1"
 status = "migrated"
 
 [environment]

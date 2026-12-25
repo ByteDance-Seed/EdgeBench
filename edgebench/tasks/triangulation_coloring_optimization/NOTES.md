@@ -43,6 +43,12 @@ each. Raw score per run; 0..100 in brackets.
 The deterministic starter matches exactly. For the time-limited searches, old and new differ by
 less than the old judge's own run-to-run spread.
 
+## Changes
+
+### 1.0.1
+
+Remove v1 harness-specific iterative submission wording from `instruction.md`. Both work and judge images are unchanged (same tags), so grading is unchanged. Removes resolved Known issue 7. Source, Deviations and Regression summary describe 1.0.0.
+
 ## Known issues
 
 Kept as in v1, so scores stay comparable. Fixing any of them changes scores and bumps `version`.
@@ -61,4 +67,3 @@ Kept as in v1, so scores stay comparable. Fixing any of them changes scores and 
    tester (the cross-task issue in `tasks/SCHEMA.md`).
 6. **The `task.toml` description is inaccurate.** It calls ugly triangles "monochromatic"; the
    statement defines them as having at least two vertices of the same color.
-7. The instruction's "submit when promising" describes the v1 harness's submit loop.

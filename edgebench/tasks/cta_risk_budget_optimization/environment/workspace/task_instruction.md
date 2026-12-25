@@ -6,7 +6,7 @@ You are the head of the CTA strategy team at a quantitative hedge fund. The fund
 
 The fund currently operates a single trend following strategy, but it performs unstably in choppy markets. Drawdown control, cross-border exposure management, transaction cost handling, strategy correlation control, and stress scenario analysis all require systematic upgrades. Your task is to build a runnable, auditable, and iteratively optimizable CTA multi-strategy portfolio system based on the provided data and research materials.
 
-This task does not require writing a fixed answer in one shot. Rather, it evaluates whether the Agent can continuously improve the strategy system over an extended working period. The research memos represent only internal historical research hypotheses, not standard answers. You need to validate these hypotheses, retain the effective parts, and replace or improve the ineffective parts.
+This task evaluates whether you can systematically design, validate, and refine the strategy system through thorough local engineering and backtesting. The research memos represent only internal historical research hypotheses, not standard answers. You need to validate these hypotheses, retain the effective parts, and replace or improve the ineffective parts.
 
 ## Input Files
 
@@ -35,7 +35,7 @@ Build a complete CTA multi-strategy portfolio system that includes at least:
 
 ## Long-Horizon Optimization Requirements
 
-This task should support multiple submissions and continuous optimization. An acceptable system is not just one that "runs" -- it should also continuously improve in the following directions:
+An acceptable system is not just one that "runs" -- it should be iteratively refined and validated locally in the following directions:
 
 - Reduce drawdown and tail losses while avoiding simple empty positions or ultra-low volatility disguised as risk control.
 - Improve risk-adjusted returns rather than pursuing a single return metric.
