@@ -25,6 +25,7 @@ from fastapi.testclient import TestClient
 from sforge.harness.llm_gateway import (
     PLACEHOLDER_KEY,
     UsageLog,
+    UsageTracker,
     add_gateway_routes,
     normalize_usage,
 )
@@ -52,11 +53,11 @@ class State:
                 "usage_log": self.log}
 
 
-def make(tmp_path, seen):
+def make(tmp_path, seen, sse=SSE):
     def upstream(request: httpx.Request) -> httpx.Response:
         seen.append(request)
         if request.url.path.endswith("/v1/messages"):
-            return httpx.Response(200, text=SSE, headers={"content-type": "text/event-stream"})
+            return httpx.Response(200, text=sse, headers={"content-type": "text/event-stream"})
         body = {"usage": {"prompt_tokens": 100, "completion_tokens": 7,
                           "prompt_tokens_details": {"cached_tokens": 60}}}
         return httpx.Response(200, json=body)
@@ -81,6 +82,38 @@ def test_stream_forwarding_key_swap_and_late_usage(tmp_path):
     assert rec["usage"] == {"input_tokens": 1200, "cache_read_tokens": 800,
                             "cache_write_tokens": 50, "output_tokens": 42, "reasoning_tokens": 0}
     assert rec["model"] == "m" and rec["status"] == 200
+
+
+def test_multiline_usage_is_counted_without_changing_the_stream(tmp_path):
+    stream = (
+        'data: {"message":{"usage":{"input_tokens":12,"output_tokens":1}}}\n\n'
+        'event: message_delta\n'
+        'data: {"type":"message_delta",\n'
+        ': keepalive\n'
+        'data: "usage":{"output_tokens":42}}\n\n'
+        'data: [DONE]\n\n'
+    )
+    client, state = make(tmp_path, [], stream)
+    response = client.post("/api/v1/llm/tok/v1/messages", json={"model": "m", "stream": True})
+
+    assert response.content == stream.encode()
+    summary = state.log.summary()
+    assert summary["input_tokens"] == 12
+    assert summary["by_model"]["m"]["output_tokens"] == 42
+
+
+def test_usage_event_boundaries_across_byte_chunks():
+    for newline in ("\r\n", "\r", "\n"):
+        tracker = UsageTracker()
+        stream = newline.join([
+            "data: malformed", "",
+            'data: {"response":{"model":"模型",',
+            'data: "usage":{"output_tokens":9}}}', "", "",
+        ])
+        for byte in stream.encode():
+            tracker.feed_sse(bytes([byte]))
+
+        assert tracker.usage["output_tokens"] == 9
 
 
 def test_json_response_and_totals(tmp_path):

@@ -103,7 +103,9 @@ class UsageTracker:
     def __init__(self) -> None:
         self.usage = dict.fromkeys(USAGE_FIELDS, 0)
         self.seen = False
-        self._buf = b""
+        self._buf = bytearray()
+        self._after_cr = False
+        self._data = bytearray()
 
     def feed_event(self, obj: Any) -> None:
         u = _usage_in(obj)
@@ -114,15 +116,28 @@ class UsageTracker:
             self.usage[k] = max(self.usage[k], v)
 
     def feed_sse(self, chunk: bytes) -> None:
-        self._buf += chunk
-        *lines, self._buf = self._buf.split(b"\n")
+        if not chunk:
+            return
+        # CR, LF and CRLF all end a line, even when CRLF spans two reads.
+        if self._after_cr:
+            chunk = chunk.removeprefix(b"\n")
+        self._after_cr = chunk.endswith(b"\r")
+        *lines, tail = chunk.replace(b"\r\n", b"\n").replace(b"\r", b"\n").split(b"\n")
         for line in lines:
-            line = line.strip()
-            if line.startswith(b"data:"):
+            if self._buf:
+                line = bytes(self._buf) + line
+                self._buf.clear()
+            # Each data field contributes one line to the same JSON event.
+            if line.startswith(b"data:") or line == b"data":
+                self._data.extend(line[5:].removeprefix(b" "))
+                self._data.extend(b"\n")
+            elif not line and self._data:
                 try:
-                    self.feed_event(json.loads(line[5:]))
+                    self.feed_event(json.loads(self._data))
                 except ValueError:
                     pass
+                self._data.clear()
+        self._buf.extend(tail)
 
 
 class UsageLog:
